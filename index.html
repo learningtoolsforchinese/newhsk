@@ -1,132 +1,604 @@
 <!DOCTYPE html>
-<html lang="zh"><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HSK 词汇打勾表（一级 500 词 · 二级 772 词）</title>
+<title>HSK 1–9 中文学习平台 · 语音 · 汉字 · 词汇 · 语法</title>
+<link rel="stylesheet" href="assets/shared.css">
 <style>
-:root{--ac:#c23a2e;--ac2:#c8372b;--soft:#fbeceb;--bg:#f8f4ea}
-body.l2{--ac:#a87400;--ac2:#dd9d0a;--soft:#fbf1d6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#222;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:16px 14px 80px}
-h1{margin:6px 0 2px;font-size:30px;font-weight:900;color:var(--ac)}
-.sub{color:#666;font-size:14px;margin-bottom:12px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tab{flex:1;padding:12px;border-radius:12px;border:2px solid #ddd;background:#fff;font-size:18px;font-weight:800;cursor:pointer;color:#555}
-.tab.on.t1{background:#c8372b;border-color:#c8372b;color:#fff}
-.tab.on.t2{background:#dd9d0a;border-color:#dd9d0a;color:#fff}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
-.prog{height:16px;border-radius:9px;background:#e6e0d0;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--ac2);transition:width .25s}
-.stat{display:flex;justify-content:space-between;font-size:15px;margin:6px 2px;font-weight:700}
-.stat b{color:var(--ac);font-size:20px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools input{flex:1;min-width:140px;padding:10px 12px;border:1.5px solid #d6cfbc;border-radius:10px;font-size:16px;background:#fff}
-.chip{padding:9px 14px;border-radius:20px;border:1.5px solid #d6cfbc;background:#fff;font-size:15px;cursor:pointer}
-.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.grp{margin-top:16px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.gh{display:flex;align-items:center;justify-content:space-between;background:var(--ac2);color:#fff;padding:10px 14px;font-weight:800;font-size:17px}
-.gh small{font-weight:600;font-size:14px}
-.gh button{background:rgba(255,255,255,.25);color:#fff;border:0;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.w{display:flex;gap:10px;align-items:center;padding:10px 12px;border-right:1px dashed #e7e7e7;border-bottom:1px dashed #e7e7e7;user-select:none;-webkit-tap-highlight-color:transparent}
-.w .bx{cursor:pointer;flex:none;width:28px;height:28px;border:2.5px solid var(--ac);border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:900}
-.w.done{background:var(--soft)}
-.w.done .bx{background:var(--ac2);border-color:var(--ac2)}
-.w.done .hz{color:#999}
-.tx{min-width:0}
-.l1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.hz{font-size:26px;font-weight:800;line-height:1.2;cursor:pointer;border-bottom:2px dotted #bbb;padding:0 1px}
-.py.hide{visibility:hidden}
-.hint{font-size:13px;color:#777;margin:2px 2px 8px}
-.py{font-size:15px;color:var(--ac);font-weight:600}
-.en{font-size:13px;color:#777;line-height:1.6}
-.ekm{font-family:"Kantumruy Pro","Khmer OS Battambang","Noto Sans Khmer",sans-serif}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:#888;gap:10px;flex-wrap:wrap}
-.reset{padding:9px 14px;border-radius:10px;border:1.5px solid #c9c2ad;background:#fff;color:#a33;font-size:14px;cursor:pointer}
-.mask{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:20}
-.mask.on{display:flex}
-.dlg{background:#fff;border-radius:16px;padding:22px;max-width:320px;text-align:center}
-.dlg p{margin:0 0 16px;font-size:17px;font-weight:700}
-.dlg button{padding:10px 18px;margin:0 6px;border-radius:10px;border:1.5px solid #ccc;background:#fff;font-size:16px;cursor:pointer}
-.dlg button.ok{background:var(--ac2);border-color:var(--ac2);color:#fff}
-.empty{padding:40px;text-align:center;color:#888}
-.km{font-family:"Kantumruy Pro","Khmer OS Battambang","Noto Sans Khmer",sans-serif;font-weight:500;display:block;line-height:1.5}
-h1 .km{font-size:20px;color:#555;font-weight:600}
-.sub .km{margin-top:2px}
-.tab .km{font-size:13px;font-weight:600;opacity:.95}
-.chip .km,.reset .km{font-size:12px;opacity:.85}
-.chip,.reset{text-align:center;line-height:1.25}
-.gh .km{font-size:12px;opacity:.95}
-.gh button .km{font-size:11px}
-.dlg .km{font-size:15px;margin-top:2px;font-weight:600}
-.dlg button .km{font-size:12px}
-.hint .km{font-size:12px}
-.foot .km{font-size:12px}
-</style></head><body class="l1">
-<div class="wrap">
-<h1 id="ttl">一级词汇 · 500 词<span class="km">វាក្យសព្ទ HSK កម្រិត 1 · 500 ពាក្យ</span></h1>
-<div class="tabs"><button class="tab t1 on" data-l="1">HSK 一级 · 500 词<span class="km">កម្រិត 1 · 500 ពាក្យ</span></button><button class="tab t2" data-l="2">HSK 二级 · 772 词<span class="km">កម្រិត 2 · 772 ពាក្យ</span></button></div>
-<div class="bar">
-<div class="prog"><i id="pb"></i></div>
-<div class="stat"><span>已会 <b id="nd">0</b> / <span id="nt">500</span> 词<span class="km">ចេះហើយ</span></span><span id="pc">0%</span></div>
-<div class="hint">☐ 点方框：我会了　｜　点汉字：看拼音（再点一次隐藏）<span class="km">☐ ចុចប្រអប់៖ ខ្ញុំចេះហើយ ｜ ចុចអក្សរចិន៖ មើលភីនអ៉ីន (ចុចម្តងទៀតដើម្បីលាក់)</span></div>
-<div class="tools"><input id="q" type="search" placeholder="搜索 / ស្វែងរក：汉字 · 拼音 · English">
-<button class="chip on" data-f="all">全部<span class="km">ទាំងអស់</span></button><button class="chip" data-f="todo">还没会<span class="km">មិនទាន់ចេះ</span></button><button class="chip" data-f="done">已经会<span class="km">ចេះហើយ</span></button><button class="chip" id="pyAll">显示全部拼音<span class="km">បង្ហាញភីនអ៉ីនទាំងអស់</span></button></div>
-</div>
-<div id="list"></div>
-<div class="foot"><span>词表：《国际中文教育中文水平等级标准》GF 0025—2021 · 英文为简要释义，仅供参考<span class="km">ប្រភពពាក្យ៖ GF 0025—2021 · ការបកប្រែអង់គ្លេសជាការពន្យល់សង្ខេប សម្រាប់យោងប៉ុណ្ណោះ</span></span><button class="reset" id="rs">清空这一级的打勾<span class="km">ដកការជ្រើសរើសនៅកម្រិតនេះ</span></button></div>
-</div>
-<div class="mask" id="mk"><div class="dlg"><p>确定要清空这一级所有的打勾吗？<span class="km">តើអ្នកប្រាកដថាចង់សម្អាតការគូសទាំងអស់នៃកម្រិតនេះទេ?</span></p><button id="no">取消<span class="km">បោះបង់</span></button><button class="ok" id="yes">清空<span class="km">ទទេរ</span></button></div></div>
-<script>
-const D={1:[["爱", "ài", "to love; to like", "ស្រលាញ់"], ["爱好", "àihào", "hobby; interest", "ចំណង់ចំណូលចិត្ត"], ["八", "bā", "eight", "ប្រាំបី"], ["爸爸", "bàba", "dad; father", "ប៉ា"], ["吧", "ba", "particle (suggestion)", "និបាតស្នើ (តោះ)"], ["白", "bái", "white", "ពណ៌ស"], ["白天", "báitiān", "daytime", "ពេលថ្ងៃ"], ["百", "bǎi", "hundred", "មួយរយ"], ["班", "bān", "class; shift", "ថ្នាក់; វេន"], ["半", "bàn", "half", "ពាក់កណ្ដាល"], ["半年", "bàn nián", "half a year", "កន្លះឆ្នាំ"], ["半天", "bàntiān", "half a day", "កន្លះថ្ងៃ"], ["帮", "bāng", "to help", "ជួយ"], ["帮忙", "bāngmáng", "to help; to do a favor", "ជួយការងារ"], ["包", "bāo", "bag; to wrap", "កាបូប; ខ្ចប់"], ["包子", "bāozi", "steamed stuffed bun", "នំប៉ាវ"], ["杯", "bēi", "cup; glass", "ពែង; កែវ"], ["杯子", "bēizi", "cup; glass", "ពែង; កែវ"], ["北", "běi", "north", "ខាងជើង"], ["北边", "běibian", "north side", "ទិសខាងជើង"], ["北京", "Běijīng", "Beijing", "ប៉េកាំង"], ["本", "běn", "m.w. for books", "ក្បាល (សៀវភៅ)"], ["本子", "běnzi", "notebook", "សៀវភៅសរសេរ"], ["比", "bǐ", "than; to compare", "ជាង; ប្រៀបធៀប"], ["别", "bié", "don't; other", "កុំ; ផ្សេង"], ["别的", "biéde", "other; another", "ផ្សេងទៀត"], ["别人", "biérén", "other people", "អ្នកដទៃ"], ["病", "bìng", "illness; to be ill", "ជំងឺ; ឈឺ"], ["病人", "bìngrén", "patient", "អ្នកជំងឺ"], ["不大", "bú dà", "not very big", "មិនសូវធំ"], ["不对", "búduì", "incorrect; wrong", "មិនត្រូវ"], ["不客气", "bú kèqi", "you're welcome", "មិនអីទេ (មិនបាច់គួរសម)"], ["不用", "búyòng", "no need to", "មិនបាច់"], ["不", "bù", "not; no", "មិន; ទេ"], ["菜", "cài", "dish; vegetable", "បន្លែ; មុខម្ហូប"], ["茶", "chá", "tea", "តែ"], ["差", "chà", "poor; to lack", "ខ្សោយ; ខ្វះ"], ["常", "cháng", "often; usually", "ញឹកញាប់"], ["常常", "chángcháng", "often; frequently", "ជារឿយៗ"], ["唱", "chàng", "to sing", "ច្រៀង"], ["唱歌", "chànggē", "to sing (a song)", "ច្រៀងចម្រៀង"], ["车", "chē", "car; vehicle", "ឡាន; យានយន្ត"], ["车票", "chēpiào", "ticket (transport)", "សំបុត្រធ្វើដំណើរ"], ["车上", "chē shang", "on the vehicle", "នៅលើឡាន"], ["车站", "chēzhàn", "station; stop", "ស្ថានីយ; ចំណត"], ["吃", "chī", "to eat", "ញ៉ាំ"], ["吃饭", "chīfàn", "to eat a meal", "ញ៉ាំបាយ"], ["出", "chū", "to go out; to exit", "ចេញ"], ["出来", "chūlái", "to come out", "ចេញមក"], ["出去", "chūqù", "to go out", "ចេញទៅ"], ["穿", "chuān", "to wear", "ស្លៀកពាក់"], ["床", "chuáng", "bed", "គ្រែ"], ["次", "cì", "m.w. for times", "ដង (ចំនួនលើក)"], ["从", "cóng", "from", "ពី"], ["错", "cuò", "wrong; mistake", "ខុស; កំហុស"], ["打", "dǎ", "to hit; to play", "វាយ; លេង"], ["打车", "dǎchē", "to take a taxi", "ជិះតាក់ស៊ី"], ["打电话", "dǎ diànhuà", "to make a phone call", "ហៅទូរស័ព្ទ"], ["打开", "dǎkāi", "to open; to turn on", "បើក"], ["打球", "dǎ qiú", "to play ball games", "លេងបាល់"], ["大", "dà", "big; large", "ធំ"], ["大学", "dàxué", "university", "សាកលវិទ្យាល័យ"], ["大学生", "dàxuéshēng", "university student", "និស្សិត"], ["到", "dào", "to arrive; to reach", "ទៅដល់; មកដល់"], ["得到", "dédào", "to get; to obtain", "ទទួលបាន"], ["地", "de", "particle (adverbial)", "និបាតបញ្ជាក់កិរិយា (យ៉ាង)"], ["的", "de", "possessive particle", "របស់ (និបាត)"], ["等", "děng", "to wait", "រង់ចាំ"], ["地", "dì", "ground; land", "ដី"], ["地点", "dìdiǎn", "place; location", "ទីតាំង"], ["地方", "dìfang", "place", "កន្លែង"], ["地上", "dìshang", "on the ground", "លើដី"], ["地图", "dìtú", "map", "ផែនទី"], ["弟弟", "dìdi", "younger brother", "ប្អូនប្រុស"], ["第", "dì", "prefix for ordinal numbers", "ទី (លេខរៀង)"], ["点", "diǎn", "o'clock; point", "ម៉ោង; ចំណុច"], ["电", "diàn", "electricity", "អគ្គិសនី"], ["电话", "diànhuà", "telephone; phone", "ទូរស័ព្ទ"], ["电脑", "diànnǎo", "computer", "កុំព្យូទ័រ"], ["电视", "diànshì", "TV", "ទូរទស្សន៍"], ["电视机", "diànshìjī", "television set", "ម៉ាស៊ីនទូរទស្សន៍"], ["电影", "diànyǐng", "movie; film", "ភាពយន្ត"], ["电影院", "diànyǐngyuàn", "cinema; movie theater", "រោងកុន"], ["东", "dōng", "east", "ខាងកើត"], ["东边", "dōngbian", "east side", "ទិសខាងកើត"], ["东西", "dōngxi", "thing; stuff", "របស់; វត្ថុ"], ["动", "dòng", "to move", "ធ្វើចលនា"], ["动作", "dòngzuò", "movement; action", "ចលនា; សកម្មភាព"], ["都", "dōu", "all; both", "ទាំងអស់; ទាំងពីរ"], ["读", "dú", "to read aloud", "អានឮៗ"], ["读书", "dúshū", "to study; to read", "រៀនសូត្រ; អានសៀវភៅ"], ["对", "duì", "correct; right", "ត្រឹមត្រូវ"], ["对不起", "duìbuqǐ", "sorry; excuse me", "សុំទោស"], ["多", "duō", "many; much; how", "ច្រើន; ប៉ុណ្ណា"], ["多少", "duōshao", "how many; how much", "ប៉ុន្មាន"], ["饿", "è", "hungry", "ឃ្លាន"], ["儿子", "érzi", "son", "កូនប្រុស"], ["二", "èr", "two", "ពីរ"], ["饭", "fàn", "meal; cooked rice", "បាយ"], ["饭店", "fàndiàn", "restaurant; hotel", "ភោជនីយដ្ឋាន; សណ្ឋាគារ"], ["房间", "fángjiān", "room", "បន្ទប់"], ["房子", "fángzi", "house; building", "ផ្ទះ; អគារ"], ["放", "fàng", "to put; to release", "ដាក់; លែង"], ["放假", "fàngjià", "to have a holiday", "ឈប់សម្រាក"], ["放学", "fàngxué", "school ends", "ចេញពីរៀន"], ["飞", "fēi", "to fly", "ហោះ"], ["飞机", "fēijī", "airplane", "យន្តហោះ"], ["非常", "fēicháng", "very; extremely", "ខ្លាំងណាស់"], ["分", "fēn", "minute; cent", "នាទី; សេន"], ["风", "fēng", "wind", "ខ្យល់"], ["干", "gān", "dry", "ស្ងួត"], ["干净", "gānjìng", "clean", "ស្អាត"], ["干", "gàn", "to do", "ធ្វើ"], ["干什么", "gàn shénme", "to do what; why", "ធ្វើអី; ហេតុអ្វី"], ["高", "gāo", "tall; high", "ខ្ពស់"], ["高兴", "gāoxìng", "happy; glad", "សប្បាយចិត្ត"], ["告诉", "gàosu", "to tell", "ប្រាប់"], ["哥哥", "gēge", "older brother", "បងប្រុស"], ["歌", "gē", "song", "ចម្រៀង"], ["个", "gè", "general m.w.", "លក្ខណនាមទូទៅ (មួយ, អង្គ)"], ["给", "gěi", "to give; for", "ឲ្យ; សម្រាប់"], ["跟", "gēn", "with; and; to follow", "ជាមួយ; និង; ដើរតាម"], ["工人", "gōngrén", "worker", "កម្មករ"], ["工作", "gōngzuò", "to work; job", "ធ្វើការ; ការងារ"], ["关", "guān", "to close; to turn off", "បិទ"], ["关上", "guānshang", "to close", "បិទឲ្យជិត"], ["贵", "guì", "expensive", "ថ្លៃ"], ["国", "guó", "country", "ប្រទេស"], ["国家", "guójiā", "country; nation", "ប្រទេសជាតិ"], ["国外", "guó wài", "abroad; overseas", "ក្រៅប្រទេស"], ["过", "guò", "to pass; to spend (time)", "ឆ្លងកាត់; ចំណាយពេល"], ["还", "hái", "still; also", "នៅតែ; ទៀត"], ["还是", "háishi", "or; still", "ឬ; នៅតែ"], ["还有", "hái yǒu", "also have; there is also", "ហើយក៏មានទៀត"], ["孩子", "háizi", "child", "ក្មេង; កូន"], ["汉语", "Hànyǔ", "Chinese (language)", "ភាសាចិន"], ["汉字", "Hànzì", "Chinese character", "អក្សរចិន"], ["好", "hǎo", "good; well", "ល្អ"], ["好吃", "hǎochī", "delicious; tasty", "ឆ្ងាញ់"], ["好看", "hǎokàn", "good-looking; nice to watch", "ស្អាត; គួរមើល"], ["好听", "hǎotīng", "pleasant to hear", "ពីរោះ"], ["好玩儿", "hǎowánr", "fun; interesting", "គួរឲ្យចង់លេង; សប្បាយ"], ["号", "hào", "number; date; size", "លេខ; ថ្ងៃទី; ទំហំ"], ["喝", "hē", "to drink", "ផឹក"], ["和", "hé", "and; with", "និង; ជាមួយ"], ["很", "hěn", "very", "ណាស់"], ["后", "hòu", "behind; after", "ក្រោយ"], ["后边", "hòubian", "back; behind", "ខាងក្រោយ"], ["后天", "hòutiān", "the day after tomorrow", "ថ្ងៃខានស្អែក"], ["花", "huā", "flower", "ផ្កា"], ["话", "huà", "speech; words", "ពាក្យសម្ដី"], ["坏", "huài", "bad; broken", "អាក្រក់; ខូច"], ["还", "huán", "to return (something)", "សង"], ["回", "huí", "to return; to go back", "ត្រឡប់"], ["回答", "huídá", "to answer", "ឆ្លើយ"], ["回到", "huídào", "to return to", "ត្រឡប់ទៅដល់"], ["回家", "huí jiā", "to go home", "ទៅផ្ទះ"], ["回来", "huílái", "to come back", "ត្រឡប់មកវិញ"], ["回去", "huíqù", "to go back", "ត្រឡប់ទៅវិញ"], ["会", "huì", "can; will; to know how to", "អាច; នឹង; ចេះ"], ["火车", "huǒchē", "train", "រថភ្លើង"], ["机场", "jīchǎng", "airport", "ព្រលានយន្តហោះ"], ["机票", "jīpiào", "plane ticket", "សំបុត្រយន្តហោះ"], ["鸡蛋", "jīdàn", "egg", "ពងមាន់"], ["几", "jǐ", "how many; several", "ប៉ុន្មាន"], ["记", "jì", "to remember; to record", "ចាំ; កត់ត្រា"], ["记得", "jìde", "to remember", "ចងចាំ"], ["记住", "jìzhù", "to remember firmly", "ចាំឲ្យជាប់"], ["家", "jiā", "home; family", "ផ្ទះ; គ្រួសារ"], ["家里", "jiā li", "at home", "នៅផ្ទះ"], ["家人", "jiārén", "family member", "សមាជិកគ្រួសារ"], ["间", "jiān", "m.w. for rooms; between", "លក្ខណនាមបន្ទប់; ចន្លោះ"], ["见", "jiàn", "to see; to meet", "ឃើញ; ជួប"], ["见面", "jiànmiàn", "to meet; to see each other", "ជួបមុខ"], ["教", "jiāo", "to teach", "បង្រៀន"], ["叫", "jiào", "to be called; to call", "ឈ្មោះថា; ហៅ"], ["教学楼", "jiàoxuélóu", "classroom building", "អគារសិក្សា"], ["姐姐", "jiějie", "older sister", "បងស្រី"], ["介绍", "jièshào", "to introduce", "ណែនាំ"], ["今年", "jīnnián", "this year", "ឆ្នាំនេះ"], ["今天", "jīntiān", "today", "ថ្ងៃនេះ"], ["进", "jìn", "to enter; to go in", "ចូល"], ["进来", "jìnlái", "to come in", "ចូលមក"], ["进去", "jìnqù", "to go in", "ចូលទៅ"], ["九", "jiǔ", "nine", "ប្រាំបួន"], ["就", "jiù", "then; at once; just", "ក៏; ភ្លាម; គ្រាន់តែ"], ["觉得", "juéde", "to feel; to think", "មានអារម្មណ៍; គិតថា"], ["开", "kāi", "to open; to start; to drive", "បើក; ចាប់ផ្ដើម; បើកបរ"], ["开车", "kāichē", "to drive", "បើកឡាន"], ["开会", "kāihuì", "to hold a meeting", "ប្រជុំ"], ["开玩笑", "kāi wánxiào", "to joke", "និយាយលេង"], ["看", "kàn", "to look; to watch; to read", "មើល; អាន"], ["看病", "kànbìng", "to see a doctor", "ទៅពិនិត្យជំងឺ"], ["看到", "kàndào", "to see; to catch sight of", "មើលឃើញ"], ["看见", "kànjiàn", "to see", "ឃើញ"], ["考", "kǎo", "to test; to take an exam", "ធ្វើតេស្ត; ប្រឡង"], ["考试", "kǎoshì", "exam; test", "ការប្រឡង"], ["渴", "kě", "thirsty", "ស្រេកទឹក"], ["课", "kè", "class; lesson", "មេរៀន; ថ្នាក់"], ["课本", "kèběn", "textbook", "សៀវភៅសិក្សា"], ["课文", "kèwén", "text (of a lesson)", "អត្ថបទមេរៀន"], ["口", "kǒu", "mouth; m.w. for family members", "មាត់; លក្ខណនាមសមាជិកគ្រួសារ"], ["块", "kuài", "m.w. for money (yuan); piece", "យាន (លុយ); ដុំ"], ["快", "kuài", "fast; quick", "លឿន"], ["来", "lái", "to come", "មក"], ["来到", "láidào", "to arrive", "មកដល់"], ["老", "lǎo", "old", "ចាស់"], ["老人", "lǎorén", "old person; the elderly", "មនុស្សចាស់"], ["老师", "lǎoshī", "teacher", "គ្រូ"], ["了", "le", "particle (completed action/change)", "និបាតបញ្ជាក់ថារួចរាល់ (ហើយ)"], ["累", "lèi", "tired", "ហត់"], ["冷", "lěng", "cold", "ត្រជាក់"], ["里", "lǐ", "inside; in", "ក្នុង"], ["里边", "lǐbian", "inside", "ខាងក្នុង"], ["两", "liǎng", "two (before measure words)", "ពីរ (មុនលក្ខណនាម)"], ["零", "líng", "zero", "សូន្យ"], ["六", "liù", "six", "ប្រាំមួយ"], ["楼", "lóu", "building; floor", "អគារ; ជាន់"], ["楼上", "lóu shàng", "upstairs", "ជាន់លើ"], ["楼下", "lóu xià", "downstairs", "ជាន់ក្រោម"], ["路", "lù", "road; way", "ផ្លូវ"], ["路口", "lùkǒu", "intersection; entrance", "ផ្លូវបំបែក; ច្រកចូល"], ["路上", "lùshang", "on the road", "តាមផ្លូវ"], ["妈妈", "māma", "mom; mother", "ម៉ាក់"], ["马路", "mǎlù", "road; street", "ផ្លូវថ្នល់"], ["马上", "mǎshàng", "at once; immediately", "ភ្លាមៗ"], ["吗", "ma", "question particle", "និបាតសួរ (ទេ?)"], ["买", "mǎi", "to buy", "ទិញ"], ["慢", "màn", "slow", "យឺត"], ["忙", "máng", "busy", "រវល់"], ["毛", "máo", "m.w. for 10 cents", "ម៉ៅ (១០ សេន)"], ["没", "méi", "not have; not", "មិនមាន; មិនបាន"], ["没关系", "méi guānxi", "it doesn't matter; that's OK", "មិនអីទេ"], ["没什么", "méi shénme", "it's nothing; never mind", "គ្មានអ្វីទេ"], ["没事儿", "méishìr", "it's nothing; I'm fine", "មិនអីទេ; ខ្ញុំមិនអីទេ"], ["没有", "méiyǒu", "not have; there is not", "គ្មាន"], ["妹妹", "mèimei", "younger sister", "ប្អូនស្រី"], ["门", "mén", "door; gate", "ទ្វារ"], ["门口", "ménkǒu", "doorway; entrance", "មាត់ទ្វារ"], ["门票", "ménpiào", "admission ticket", "សំបុត្រចូលទស្សនា"], ["们", "men", "plural suffix for people", "បច្ច័យពហុវចនៈ (ពួក)"], ["米饭", "mǐfàn", "cooked rice", "បាយស"], ["面包", "miànbāo", "bread", "នំប៉័ង"], ["面条儿", "miàntiáor", "noodles", "មី"], ["名字", "míngzi", "name", "ឈ្មោះ"], ["明白", "míngbai", "to understand; clear", "យល់; ច្បាស់"], ["明年", "míngnián", "next year", "ឆ្នាំក្រោយ"], ["明天", "míngtiān", "tomorrow", "ថ្ងៃស្អែក"], ["拿", "ná", "to take; to hold", "យក; កាន់"], ["哪", "nǎ", "which", "មួយណា"], ["哪里", "nǎlǐ", "where", "ទីណា"], ["哪儿", "nǎr", "where", "នៅណា"], ["哪些", "nǎxiē", "which ones", "មួយណាខ្លះ"], ["那", "nà", "that", "នោះ"], ["那边", "nàbiān", "over there", "ខាងនោះ"], ["那里", "nàlǐ", "there", "ទីនោះ"], ["那儿", "nàr", "there", "ត្រង់នោះ"], ["那些", "nàxiē", "those", "ទាំងនោះ"], ["奶", "nǎi", "milk; grandma", "ទឹកដោះ; យាយ"], ["奶奶", "nǎinai", "grandmother (paternal)", "យាយ (ខាងឪពុក)"], ["男", "nán", "male", "ភេទប្រុស"], ["男孩儿", "nánháir", "boy", "ក្មេងប្រុស"], ["男朋友", "nánpéngyou", "boyfriend", "សង្សារប្រុស"], ["男人", "nánrén", "man", "បុរស"], ["男生", "nánshēng", "boy; male student", "សិស្សប្រុស"], ["南", "nán", "south", "ខាងត្បូង"], ["南边", "nánbian", "south side", "ទិសខាងត្បូង"], ["难", "nán", "difficult", "ពិបាក"], ["呢", "ne", "particle (and you?)", "និបាតសួរ (ចុះ...?)"], ["能", "néng", "can; to be able to", "អាច"], ["你", "nǐ", "you", "អ្នក"], ["你们", "nǐmen", "you (plural)", "ពួកអ្នក"], ["年", "nián", "year", "ឆ្នាំ"], ["您", "nín", "you (polite)", "លោកអ្នក (គួរសម)"], ["牛奶", "niúnǎi", "milk", "ទឹកដោះគោ"], ["女", "nǚ", "female", "ភេទស្រី"], ["女儿", "nǚ'ér", "daughter", "កូនស្រី"], ["女孩儿", "nǚháir", "girl", "ក្មេងស្រី"], ["女朋友", "nǚpéngyou", "girlfriend", "សង្សារស្រី"], ["女人", "nǚrén", "woman", "ស្ត្រី"], ["女生", "nǚshēng", "girl; female student", "សិស្សស្រី"], ["旁边", "pángbiān", "beside; next to", "ក្បែរ"], ["跑", "pǎo", "to run", "រត់"], ["朋友", "péngyou", "friend", "មិត្តភក្តិ"], ["票", "piào", "ticket", "សំបុត្រ"], ["七", "qī", "seven", "ប្រាំពីរ"], ["起", "qǐ", "to rise; to get up", "ក្រោកឡើង"], ["起床", "qǐchuáng", "to get up", "ក្រោកពីដំណេក"], ["起来", "qǐlái", "to get up; to rise", "ក្រោកឡើង"], ["汽车", "qìchē", "car", "រថយន្ត"], ["前", "qián", "front; before", "មុខ; មុន"], ["前边", "qiánbian", "front; in front", "ខាងមុខ"], ["前天", "qiántiān", "the day before yesterday", "ថ្ងៃម្សិលម៉្ងៃ"], ["钱", "qián", "money", "លុយ"], ["钱包", "qiánbāo", "wallet; purse", "កាបូបលុយ"], ["请", "qǐng", "please; to invite", "សូម; អញ្ជើញ"], ["请假", "qǐngjià", "to ask for leave", "សុំច្បាប់"], ["请进", "qǐng jìn", "please come in", "សូមអញ្ជើញចូល"], ["请问", "qǐngwèn", "excuse me (may I ask)", "សូមសួរ"], ["请坐", "qǐng zuò", "please sit", "សូមអញ្ជើញអង្គុយ"], ["球", "qiú", "ball", "បាល់"], ["去", "qù", "to go", "ទៅ"], ["去年", "qùnián", "last year", "ឆ្នាំមុន"], ["热", "rè", "hot", "ក្ដៅ"], ["人", "rén", "person; people", "មនុស្ស"], ["认识", "rènshi", "to know (a person)", "ស្គាល់"], ["认真", "rènzhēn", "serious; earnest", "យកចិត្តទុកដាក់; ម៉ឺងម៉ាត់"], ["日", "rì", "day; sun", "ថ្ងៃ; ព្រះអាទិត្យ"], ["日期", "rìqī", "date", "កាលបរិច្ឆេទ"], ["肉", "ròu", "meat", "សាច់"], ["三", "sān", "three", "បី"], ["山", "shān", "mountain; hill", "ភ្នំ"], ["商场", "shāngchǎng", "shopping mall", "ផ្សារទំនើប"], ["商店", "shāngdiàn", "shop; store", "ហាង"], ["上", "shàng", "on; above; up", "លើ; ឡើង"], ["上班", "shàngbān", "to go to work", "ទៅធ្វើការ"], ["上边", "shàngbian", "top; above", "ខាងលើ"], ["上车", "shàng chē", "to get on (a vehicle)", "ឡើងឡាន"], ["上次", "shàng cì", "last time", "លើកមុន"], ["上课", "shàngkè", "to attend class", "ចូលរៀន"], ["上网", "shàngwǎng", "to go online", "លេងអ៊ីនធឺណិត"], ["上午", "shàngwǔ", "morning", "ពេលព្រឹក"], ["上学", "shàngxué", "to go to school", "ទៅសាលារៀន"], ["少", "shǎo", "few; little", "តិច"], ["谁", "shéi / shuí", "who", "នរណា"], ["身上", "shēnshang", "on the body", "លើខ្លួន"], ["身体", "shēntǐ", "body; health", "រាងកាយ; សុខភាព"], ["什么", "shénme", "what", "អ្វី"], ["生病", "shēngbìng", "to fall ill", "ធ្លាក់ខ្លួនឈឺ"], ["生气", "shēngqì", "to get angry", "ខឹង"], ["生日", "shēngrì", "birthday", "ថ្ងៃកំណើត"], ["十", "shí", "ten", "ដប់"], ["时候", "shíhou", "time; moment", "ពេល"], ["时间", "shíjiān", "time", "ពេលវេលា"], ["事", "shì", "matter; thing", "រឿង; ការងារ"], ["试", "shì", "to try", "សាកល្បង"], ["是", "shì", "to be", "គឺ; ជា"], ["是不是", "shì bu shì", "is it or not?", "មែនឬអត់?"], ["手", "shǒu", "hand", "ដៃ"], ["手机", "shǒujī", "mobile phone", "ទូរស័ព្ទដៃ"], ["书", "shū", "book", "សៀវភៅ"], ["书包", "shūbāo", "schoolbag", "កាតាបសិស្ស"], ["书店", "shūdiàn", "bookstore", "ហាងសៀវភៅ"], ["树", "shù", "tree", "ដើមឈើ"], ["水", "shuǐ", "water", "ទឹក"], ["水果", "shuǐguǒ", "fruit", "ផ្លែឈើ"], ["睡", "shuì", "to sleep", "ដេក"], ["睡觉", "shuìjiào", "to sleep; to go to bed", "ចូលដេក"], ["说", "shuō", "to speak; to say", "និយាយ"], ["说话", "shuōhuà", "to speak; to talk", "និយាយស្ដី"], ["四", "sì", "four", "បួន"], ["送", "sòng", "to send; to give as a gift", "ផ្ញើ; ជូនជាកាដូ"], ["岁", "suì", "years old", "អាយុ (ឆ្នាំ)"], ["他", "tā", "he; him", "គាត់ (ប្រុស)"], ["他们", "tāmen", "they; them (male or mixed)", "ពួកគេ (ប្រុស ឬចម្រុះ)"], ["她", "tā", "she; her", "នាង"], ["她们", "tāmen", "they; them (female)", "ពួកនាង"], ["太", "tài", "too; very", "ពេក"], ["天", "tiān", "day; sky", "ថ្ងៃ; មេឃ"], ["天气", "tiānqì", "weather", "អាកាសធាតុ"], ["听", "tīng", "to listen; to hear", "ស្ដាប់"], ["听到", "tīngdào", "to hear", "ស្ដាប់ឮ"], ["听见", "tīngjiàn", "to hear", "ឮ"], ["听写", "tīngxiě", "dictation", "សរសេរតាមអាន"], ["同学", "tóngxué", "classmate", "មិត្តរួមថ្នាក់"], ["图书馆", "túshūguǎn", "library", "បណ្ណាល័យ"], ["外", "wài", "outside; foreign", "ខាងក្រៅ; បរទេស"], ["外边", "wàibian", "outside", "ខាងក្រៅ"], ["外国", "wàiguó", "foreign country", "បរទេស"], ["外语", "wàiyǔ", "foreign language", "ភាសាបរទេស"], ["玩儿", "wánr", "to play; to have fun", "លេងកម្សាន្ត"], ["晚", "wǎn", "late; evening", "យឺត; ល្ងាច"], ["晚饭", "wǎnfàn", "dinner", "បាយល្ងាច"], ["晚上", "wǎnshang", "evening; night", "ពេលល្ងាច; ពេលយប់"], ["网上", "wǎng shang", "online", "លើអ៊ីនធឺណិត"], ["网友", "wǎngyǒu", "online friend", "មិត្តតាមអ៊ីនធឺណិត"], ["忘", "wàng", "to forget", "ភ្លេច"], ["忘记", "wàngjì", "to forget", "បំភ្លេច; ភ្លេច"], ["问", "wèn", "to ask", "សួរ"], ["我", "wǒ", "I; me", "ខ្ញុំ"], ["我们", "wǒmen", "we; us", "ពួកយើង"], ["五", "wǔ", "five", "ប្រាំ"], ["午饭", "wǔfàn", "lunch", "បាយថ្ងៃត្រង់"], ["西", "xī", "west", "ខាងលិច"], ["西边", "xībian", "west side", "ទិសខាងលិច"], ["洗", "xǐ", "to wash", "លាង; បោក"], ["洗手间", "xǐshǒujiān", "restroom", "បន្ទប់ទឹក"], ["喜欢", "xǐhuan", "to like", "ចូលចិត្ត"], ["下", "xià", "below; next; to go down", "ក្រោម; បន្ទាប់; ចុះ"], ["下班", "xiàbān", "to get off work", "ចេញពីធ្វើការ"], ["下边", "xiàbian", "below; underneath", "ខាងក្រោម"], ["下车", "xià chē", "to get off (a vehicle)", "ចុះពីឡាន"], ["下次", "xià cì", "next time", "លើកក្រោយ"], ["下课", "xiàkè", "to finish class", "ចេញពីថ្នាក់"], ["下午", "xiàwǔ", "afternoon", "ពេលរសៀល"], ["下雨", "xià yǔ", "to rain", "ភ្លៀងធ្លាក់"], ["先", "xiān", "first; earlier", "មុន"], ["先生", "xiānsheng", "Mr.; gentleman", "លោក"], ["现在", "xiànzài", "now", "ឥឡូវនេះ"], ["想", "xiǎng", "to want; to think; to miss", "ចង់; គិត; នឹក"], ["小", "xiǎo", "small; little", "តូច"], ["小孩儿", "xiǎoháir", "child", "ក្មេង"], ["小姐", "xiǎojiě", "Miss; young lady", "កញ្ញា"], ["小朋友", "xiǎopéngyǒu", "child; little friend", "ក្មេងតូច"], ["小时", "xiǎoshí", "hour", "ម៉ោង (រយៈពេល)"], ["小学", "xiǎoxué", "primary school", "បឋមសិក្សា"], ["小学生", "xiǎoxuéshēng", "primary school student", "សិស្សបឋមសិក្សា"], ["笑", "xiào", "to smile; to laugh", "ញញឹម; សើច"], ["写", "xiě", "to write", "សរសេរ"], ["谢谢", "xièxie", "thank you", "អរគុណ"], ["新", "xīn", "new", "ថ្មី"], ["新年", "xīnnián", "New Year", "ឆ្នាំថ្មី"], ["星期", "xīngqī", "week", "សប្ដាហ៍"], ["星期日", "xīngqīrì", "Sunday", "ថ្ងៃអាទិត្យ"], ["星期天", "xīngqītiān", "Sunday", "ថ្ងៃអាទិត្យ"], ["行", "xíng", "OK; all right", "បាន; យល់ព្រម"], ["休息", "xiūxi", "to rest; to take a break", "សម្រាក"], ["学", "xué", "to learn; to study", "រៀន"], ["学生", "xuéshēng", "student", "សិស្ស"], ["学习", "xuéxí", "to study; to learn", "សិក្សា"], ["学校", "xuéxiào", "school", "សាលារៀន"], ["学院", "xuéyuàn", "institute; college", "វិទ្យាស្ថាន"], ["要", "yào", "to want; to need; will", "ចង់; ត្រូវការ; នឹង"], ["爷爷", "yéye", "grandfather (paternal)", "តា (ខាងឪពុក)"], ["也", "yě", "also; too", "ក៏; ដែរ"], ["页", "yè", "page", "ទំព័រ"], ["一", "yī", "one", "មួយ"], ["衣服", "yīfu", "clothes", "ខោអាវ"], ["医生", "yīshēng", "doctor", "គ្រូពេទ្យ"], ["医院", "yīyuàn", "hospital", "មន្ទីរពេទ្យ"], ["一半", "yíbàn", "half", "ពាក់កណ្ដាល"], ["一会儿", "yíhuìr", "a moment; a while", "មួយភ្លែត"], ["一块儿", "yíkuàir", "together", "ជាមួយគ្នា"], ["一下儿", "yíxiàr", "a moment; once (try doing)", "មួយភ្លែត; សាកមើល"], ["一样", "yíyàng", "the same", "ដូចគ្នា"], ["一边", "yìbiān", "at the same time; while", "ព្រមពេលជាមួយគ្នា"], ["一点儿", "yìdiǎnr", "a little; a bit", "បន្តិចបន្តួច"], ["一起", "yìqǐ", "together", "ជាមួយគ្នា"], ["一些", "yìxiē", "some; a few", "ខ្លះ"], ["用", "yòng", "to use", "ប្រើ"], ["有", "yǒu", "to have; there is", "មាន"], ["有的", "yǒude", "some", "ខ្លះ"], ["有名", "yǒumíng", "famous", "ល្បីល្បាញ"], ["有时候", "yǒushíhou", "sometimes", "ពេលខ្លះ"], ["有(一)些", "yǒu(yì)xiē", "some; somewhat", "ខ្លះៗ; បន្តិច"], ["有用", "yǒuyòng", "useful", "មានប្រយោជន៍"], ["右", "yòu", "right", "ស្ដាំ"], ["右边", "yòubian", "right side", "ខាងស្ដាំ"], ["雨", "yǔ", "rain", "ភ្លៀង"], ["元", "yuán", "yuan (unit of RMB)", "យាន (រូបិយប័ណ្ណចិន)"], ["远", "yuǎn", "far", "ឆ្ងាយ"], ["月", "yuè", "month", "ខែ; ព្រះចន្ទ"], ["再", "zài", "again; once more", "ម្ដងទៀត"], ["再见", "zàijiàn", "goodbye", "លាហើយ"], ["在", "zài", "at; in; to be at", "នៅ"], ["在家", "zàijiā", "to be at home", "នៅផ្ទះ"], ["早", "zǎo", "early", "ព្រលឹម; ឆាប់"], ["早饭", "zǎofàn", "breakfast", "អាហារពេលព្រឹក"], ["早上", "zǎoshang", "morning", "ពេលព្រឹក"], ["怎么", "zěnme", "how", "យ៉ាងម៉េច"], ["站", "zhàn", "station; stop", "ស្ថានីយ; ចំណត"], ["找", "zhǎo", "to look for; to find", "រក"], ["找到", "zhǎodào", "to find", "រកឃើញ"], ["这", "zhè", "this", "នេះ"], ["这边", "zhèbiān", "this side; here", "ខាងនេះ"], ["这里", "zhèlǐ", "here", "ទីនេះ"], ["这儿", "zhèr", "here", "ត្រង់នេះ"], ["这些", "zhèxiē", "these", "ទាំងនេះ"], ["着", "zhe", "particle (progressive/durative)", "និបាតបញ្ជាក់សកម្មភាពកំពុងបន្ត"], ["真", "zhēn", "really; truly", "ពិតជា"], ["真的", "zhēn de", "really; true", "ពិតមែន"], ["正", "zhèng", "just; exactly", "ចំ; គ្រាន់តែ"], ["正在", "zhèngzài", "in the middle of (doing)", "កំពុង"], ["知道", "zhīdào", "to know", "ដឹង"], ["知识", "zhīshi", "knowledge", "ចំណេះដឹង"], ["中", "zhōng", "middle; center", "កណ្ដាល"], ["中国", "Zhōngguó", "China", "ប្រទេសចិន"], ["中间", "zhōngjiān", "between; middle", "ចន្លោះ; កណ្ដាល"], ["中文", "Zhōngwén", "Chinese (language)", "ភាសាចិន"], ["中午", "zhōngwǔ", "noon", "ថ្ងៃត្រង់"], ["中学", "zhōngxué", "middle school", "អនុវិទ្យាល័យ-វិទ្យាល័យ"], ["中学生", "zhōngxuéshēng", "middle school student", "សិស្សមធ្យមសិក្សា"], ["重", "zhòng", "heavy; to repeat", "ធ្ងន់; ធ្វើម្ដងទៀត"], ["重要", "zhòngyào", "important", "សំខាន់"], ["住", "zhù", "to live (somewhere)", "ស្នាក់នៅ"], ["准备", "zhǔnbèi", "to prepare", "រៀបចំ"], ["桌子", "zhuōzi", "table; desk", "តុ"], ["字", "zì", "character; word", "អក្សរ; ពាក្យ"], ["子", "zi", "suffix (noun)", "បច្ច័យនាម"], ["走", "zǒu", "to walk; to go", "ដើរ; ទៅ"], ["走路", "zǒulù", "to walk", "ដើរ"], ["最", "zuì", "most; -est", "បំផុត"], ["最好", "zuìhǎo", "best; had better", "ល្អបំផុត; គួរតែ"], ["最后", "zuìhòu", "finally; last", "ចុងក្រោយ"], ["昨天", "zuótiān", "yesterday", "ម្សិលមិញ"], ["左", "zuǒ", "left", "ឆ្វេង"], ["左边", "zuǒbian", "left side", "ខាងឆ្វេង"], ["坐", "zuò", "to sit; to take (a vehicle)", "អង្គុយ; ជិះ"], ["坐下", "zuòxia", "to sit down", "អង្គុយចុះ"], ["做", "zuò", "to do; to make", "ធ្វើ"]],2:[["啊", "a", "particle (softens tone)", "និបាតបន្ទន់សំឡេង"], ["爱情", "àiqíng", "love; romance", "ស្នេហា"], ["爱人", "àiren", "spouse; husband/wife", "ប្ដី ឬប្រពន្ធ"], ["安静", "ānjìng", "quiet; peaceful", "ស្ងប់ស្ងាត់"], ["安全", "ānquán", "safe; safety", "សុវត្ថិភាព"], ["白色", "báisè", "white", "ពណ៌ស"], ["班长", "bānzhǎng", "class monitor", "ប្រធានថ្នាក់"], ["办", "bàn", "to do; to handle", "ចាត់ចែង"], ["办法", "bànfǎ", "way; method", "វិធី"], ["办公室", "bàngōngshì", "office", "ការិយាល័យ"], ["半夜", "bànyè", "midnight", "កណ្ដាលអធ្រាត្រ"], ["帮助", "bāngzhù", "to help; help", "ជួយ; ជំនួយ"], ["饱", "bǎo", "full (after eating)", "ឆ្អែត"], ["报名", "bàomíng", "to sign up", "ចុះឈ្មោះ"], ["报纸", "bàozhǐ", "newspaper", "កាសែត"], ["北方", "běifāng", "north; the north", "ភាគខាងជើង"], ["背", "bèi", "to carry on the back", "ស្ពាយ"], ["比如", "bǐrú", "for example", "ឧទាហរណ៍"], ["比如说", "bǐrú shuō", "for example; say", "ឧទាហរណ៍ថា"], ["笔", "bǐ", "pen; pencil; brush", "ប៊ិច; ជក់"], ["笔记", "bǐjì", "notes", "កំណត់ត្រា"], ["笔记本", "bǐjìběn", "notebook", "សៀវភៅកត់ត្រា"], ["必须", "bìxū", "must; have to", "ត្រូវតែ"], ["边", "biān", "side; edge", "ចំហៀង; គែម"], ["变", "biàn", "to change; to become", "ប្រែប្រួល"], ["变成", "biànchéng", "to turn into", "ក្លាយទៅជា"], ["遍", "biàn", "m.w. for times (a whole pass)", "ដង (ពីដើមដល់ចប់)"], ["表", "biǎo", "watch; table; form", "នាឡិកា; តារាង"], ["表示", "biǎoshì", "to express; to show", "បង្ហាញ; សម្ដែង"], ["不错", "búcuò", "not bad; pretty good", "មិនអន់ទេ"], ["不但", "búdàn", "not only", "មិនត្រឹមតែ"], ["不够", "búgòu", "not enough", "មិនគ្រប់"], ["不过", "búguò", "but; however", "ប៉ុន្តែ"], ["不太", "bú tài", "not very", "មិនសូវ"], ["不要", "búyào", "don't; must not", "កុំ"], ["不好意思", "bù hǎoyìsi", "sorry; embarrassed", "ខ្មាស; សុំទោស"], ["不久", "bùjiǔ", "soon; not long", "មិនយូរ"], ["不满", "bùmǎn", "dissatisfied", "មិនពេញចិត្ត"], ["不如", "bùrú", "not as good as", "មិនស្មើ"], ["不少", "bù shǎo", "quite a few", "មិនតិច"], ["不同", "bù tóng", "different; not the same", "ខុសគ្នា"], ["不行", "bùxíng", "not OK; won't do", "មិនបាន"], ["不一定", "bùyídìng", "not necessarily", "មិនប្រាកដ"], ["不一会儿", "bù yíhuìr", "in a little while", "មួយសន្ទុះក្រោយមក"], ["部分", "bùfen", "part; section", "ផ្នែក"], ["才", "cái", "only then; just", "ទើបតែ"], ["菜单", "càidān", "menu", "ម៉ឺនុយ"], ["参观", "cānguān", "to visit; to tour", "ទស្សនកិច្ច"], ["参加", "cānjiā", "to take part in", "ចូលរួម"], ["草", "cǎo", "grass", "ស្មៅ"], ["草地", "cǎodì", "lawn; grassland", "វាលស្មៅ"], ["层", "céng", "layer; floor", "ជាន់; ស្រទាប់"], ["查", "chá", "to check; to look up", "ពិនិត្យ; ស្វែងរក"], ["差不多", "chàbuduō", "almost; about the same", "ស្ទើរតែ; ប្រហាក់ប្រហែល"], ["长", "cháng", "long", "វែង"], ["常见", "cháng jiàn", "common; often seen", "ឃើញញឹកញាប់"], ["常用", "cháng yòng", "commonly used", "ប្រើញឹកញាប់"], ["场", "chǎng", "field; m.w. for events", "ទីលាន; លក្ខណនាមព្រឹត្តិការណ៍"], ["超过", "chāoguò", "to exceed; to surpass", "លើសពី"], ["超市", "chāoshì", "supermarket", "ផ្សារទំនើប"], ["车辆", "chēliàng", "vehicles", "យានយន្ត"], ["称", "chēng", "to weigh; to call", "ថ្លឹង; ហៅថា"], ["成", "chéng", "to become; to be OK", "ក្លាយជា; បាន"], ["成绩", "chéngjì", "grades; achievement", "ពិន្ទុ; សមិទ្ធផល"], ["成为", "chéngwéi", "to become", "ក្លាយជា"], ["重复", "chóngfù", "to repeat", "ធ្វើម្ដងទៀត"], ["重新", "chóngxīn", "anew; again", "ជាថ្មី"], ["出发", "chūfā", "to set out", "ចេញដំណើរ"], ["出国", "chūguó", "to go abroad", "ទៅក្រៅប្រទេស"], ["出口", "chūkǒu", "export", "ការនាំចេញ"], ["出门", "chūmén", "to go out; to leave home", "ចេញពីផ្ទះ"], ["出生", "chūshēng", "to be born", "កើត"], ["出现", "chūxiàn", "to appear; to emerge", "លេចឡើង"], ["出院", "chūyuàn", "to leave hospital", "ចេញពីពេទ្យ"], ["出租", "chūzū", "to rent out", "ដាក់ជួល"], ["出租车", "chūzūchē", "taxi", "តាក់ស៊ី"], ["船", "chuán", "boat; ship", "ទូក; កប៉ាល់"], ["吹", "chuī", "to blow", "ផ្លុំ; បក់"], ["春节", "Chūnjié", "Spring Festival", "បុណ្យចូលឆ្នាំចិន"], ["春天", "chūntiān", "spring", "រដូវផ្ការីក"], ["词", "cí", "word", "ពាក្យ"], ["词典", "cídiǎn", "dictionary", "វចនានុក្រម"], ["词语", "cíyǔ", "words; vocabulary", "ពាក្យពេចន៍"], ["从小", "cóngxiǎo", "from childhood", "តាំងពីតូច"], ["答应", "dāying", "to answer; to agree", "ឆ្លើយតប; យល់ព្រម"], ["打工", "dǎgōng", "to work part-time", "ធ្វើការក្រៅម៉ោង"], ["打算", "dǎsuàn", "to plan; to intend", "គ្រោង"], ["打印", "dǎyìn", "to print", "បោះពុម្ព"], ["大部分", "dàbùfen", "most (of)", "ភាគច្រើន"], ["大大", "dàdà", "greatly", "យ៉ាងខ្លាំង"], ["大多数", "dàduōshù", "most; the majority", "ភាគច្រើនបំផុត"], ["大海", "dàhǎi", "sea; ocean", "សមុទ្រធំ"], ["大家", "dàjiā", "everyone", "អ្នកទាំងអស់គ្នា"], ["大量", "dàliàng", "large amount", "ចំនួនច្រើន"], ["大门", "dàmén", "gate; main door", "ទ្វារធំ"], ["大人", "dàren", "adult", "មនុស្សធំ"], ["大声", "dà shēng", "loudly", "សំឡេងខ្លាំង"], ["大小", "dàxiǎo", "size", "ទំហំ"], ["大衣", "dàyī", "overcoat", "អាវធំ"], ["大自然", "dàzìrán", "nature", "ធម្មជាតិ"], ["带", "dài", "to bring; belt", "នាំយកទៅ; ខ្សែក្រវាត់"], ["带来", "dàilái", "to bring about", "នាំមកនូវ"], ["单位", "dānwèi", "unit; workplace", "ឯកតា; អង្គភាព"], ["但", "dàn", "but; yet", "តែ"], ["但是", "dànshì", "but; however", "ប៉ុន្តែ"], ["蛋", "dàn", "egg", "ពង"], ["当", "dāng", "to act as; ought", "ធ្វើជា; គួរ"], ["当时", "dāngshí", "at that time", "ពេលនោះ"], ["倒", "dǎo", "to fall over; to collapse", "ដួល"], ["到处", "dàochù", "everywhere", "គ្រប់ទីកន្លែង"], ["倒", "dào", "to pour; upside down", "ចាក់; បញ្ច្រាស"], ["道", "dào", "road; way; m.w.", "ផ្លូវ; លក្ខណនាម"], ["道理", "dàolǐ", "reason; sense", "ហេតុផល"], ["道路", "dàolù", "road; path", "ផ្លូវថ្នល់"], ["得", "dé", "to obtain; (complement)", "ទទួលបាន; បំពេញន័យ"], ["得出", "déchū", "to obtain; to arrive at", "ទាញបាន; ទទួលបាន"], ["的话", "dehuà", "if (clause-final)", "បើសិនជា (ចុងឃ្លា)"], ["得", "de", "particle (verb + de + result)", "និបាតបង្ហាញលទ្ធផល (កិរិយា + 得)"], ["灯", "dēng", "lamp; light", "ចង្កៀង; ភ្លើង"], ["等", "děng", "to wait; etc.", "រង់ចាំ; ជាដើម"], ["等到", "děngdào", "by the time", "ទម្រាំដល់"], ["等于", "děngyú", "equals; is equal to", "ស្មើនឹង"], ["低", "dī", "low", "ទាប"], ["地球", "dìqiú", "the earth", "ភពផែនដី"], ["地铁", "dìtiě", "subway; metro", "រថភ្លើងក្រោមដី"], ["地铁站", "dìtiězhàn", "subway station", "ស្ថានីយរថភ្លើងក្រោមដី"], ["点头", "diǎntóu", "to nod", "ងក់ក្បាល"], ["店", "diàn", "shop; store", "ហាង"], ["掉", "diào", "to fall; to drop", "ជ្រុះ; ធ្លាក់"], ["东北", "dōngběi", "northeast", "ឦសាន"], ["东方", "dōngfāng", "east; the East", "ទិសខាងកើត; បូព៌ា"], ["东南", "dōngnán", "southeast", "អាគ្នេយ៍"], ["冬天", "dōngtiān", "winter", "រដូវរងា"], ["懂", "dǒng", "to understand", "យល់"], ["懂得", "dǒngde", "to understand; to know", "ចេះយល់"], ["动物", "dòngwù", "animal", "សត្វ"], ["动物园", "dòngwùyuán", "zoo", "សួនសត្វ"], ["读音", "dúyīn", "pronunciation", "ការបញ្ចេញសំឡេងអាន"], ["度", "dù", "degree; time(s)", "ដឺក្រេ; ដង"], ["短", "duǎn", "short", "ខ្លី"], ["短信", "duǎnxìn", "text message; SMS", "សារខ្លី (SMS)"], ["段", "duàn", "section; paragraph", "ផ្នែក; កថាខណ្ឌ"], ["队", "duì", "team", "ក្រុម"], ["队长", "duìzhǎng", "team leader; captain", "ប្រធានក្រុម"], ["对(介、动)", "duì", "toward; correct; to", "ចំពោះ; ត្រូវ"], ["对话", "duìhuà", "dialogue", "ការសន្ទនា"], ["对面", "duìmiàn", "opposite; across", "ទល់មុខ"], ["多", "duō", "much; many; how (adv.)", "ច្រើន; ប៉ុណ្ណា"], ["多久", "duōjiǔ", "how long", "យូរប៉ុណ្ណា"], ["多么", "duōme", "how (exclamation)", "អស្ចារ្យប៉ុណ្ណា (ឧទាន)"], ["多数", "duōshù", "majority", "ភាគច្រើន"], ["多云", "duōyún", "cloudy", "មេឃមានពពកច្រើន"], ["而且", "érqiě", "and also; moreover", "ហើយថែមទាំង"], ["发", "fā", "to send out; to issue", "ផ្ញើ; ចេញ"], ["发现", "fāxiàn", "to discover; to find", "រកឃើញ"], ["饭馆", "fànguǎn", "restaurant", "ភោជនីយដ្ឋាន"], ["方便", "fāngbiàn", "convenient", "ងាយស្រួល"], ["方便面", "fāngbiànmiàn", "instant noodles", "មីកញ្ចប់"], ["方法", "fāngfǎ", "method; way", "វិធីសាស្ត្រ"], ["方面", "fāngmiàn", "aspect; side", "ទិដ្ឋភាព; ផ្នែក"], ["方向", "fāngxiàng", "direction", "ទិសដៅ"], ["放下", "fàngxia", "to put down", "ដាក់ចុះ"], ["放心", "fàngxīn", "to rest assured", "ទុកចិត្ត; ធូរចិត្ត"], ["分", "fēn", "to divide; minute", "បែងចែក; នាទី"], ["分开", "fēnkāi", "to separate; to part", "បែកគ្នា; ញែកចេញ"], ["分数", "fēnshù", "score; mark", "ពិន្ទុ"], ["分钟", "fēnzhōng", "minute", "នាទី"], ["份", "fèn", "portion; m.w. for copies", "ចំណែក; លក្ខណនាមច្បាប់ចម្លង"], ["封", "fēng", "m.w. for letters; seal", "លក្ខណនាមសំបុត្រ; បិទជិត"], ["服务", "fúwù", "service; to serve", "សេវាកម្ម; បម្រើ"], ["复习", "fùxí", "to review", "រំលឹកមេរៀន"], ["该", "gāi", "should; ought to", "គួរតែ"], ["改", "gǎi", "to change; to correct", "កែ; ប្ដូរ"], ["改变", "gǎibiàn", "to change; change", "ផ្លាស់ប្ដូរ"], ["干杯", "gānbēi", "to toast; cheers", "លើកកែវជូនពរ"], ["感到", "gǎndào", "to feel; to sense", "មានអារម្មណ៍"], ["感动", "gǎndòng", "to be moved", "រំភើបចិត្ត"], ["感觉", "gǎnjué", "to feel; feeling", "អារម្មណ៍; ដឹងថា"], ["感谢", "gǎnxiè", "to thank; thanks", "ថ្លែងអំណរគុណ"], ["干活儿", "gànhuór", "to work; to do a job", "ធ្វើការងារ"], ["刚", "gāng", "just now; barely", "ទើបតែ"], ["刚才", "gāngcái", "just now", "អម្បាញ់មិញ"], ["刚刚", "gānggāng", "just; barely", "ទើបតែ; ល្មមៗ"], ["高级", "gāojí", "advanced; senior", "កម្រិតខ្ពស់"], ["高中", "gāozhōng", "senior high school", "វិទ្យាល័យ"], ["个子", "gèzi", "height; stature", "កម្ពស់ខ្លួន"], ["更", "gèng", "even more; still more", "កាន់តែ"], ["公共汽车", "gōnggòng qìchē", "public bus", "ឡានក្រុងសាធារណៈ"], ["公交车", "gōngjiāochē", "public bus", "ឡានក្រុង"], ["公斤", "gōngjīn", "kilogram", "គីឡូក្រាម"], ["公里", "gōnglǐ", "kilometer", "គីឡូម៉ែត្រ"], ["公路", "gōnglù", "highway", "ផ្លូវជាតិ"], ["公平", "gōngpíng", "fair; impartial", "យុត្តិធម៌"], ["公司", "gōngsī", "company", "ក្រុមហ៊ុន"], ["公园", "gōngyuán", "park", "សួនច្បារសាធារណៈ"], ["狗", "gǒu", "dog", "ឆ្កែ"], ["够", "gòu", "enough; to reach", "គ្រប់គ្រាន់; ឈោងដល់"], ["故事", "gùshi", "story", "រឿងនិទាន"], ["故意", "gùyì", "on purpose", "ដោយចេតនា"], ["顾客", "gùkè", "customer", "អតិថិជន"], ["关机", "guānjī", "to turn off (a device)", "បិទម៉ាស៊ីន"], ["关心", "guānxīn", "to care about", "យកចិត្តទុកដាក់"], ["观点", "guāndiǎn", "point of view", "ទស្សនៈ"], ["广场", "guǎngchǎng", "square; plaza", "ទីលានសាធារណៈ"], ["广告", "guǎnggào", "advertisement", "ការផ្សាយពាណិជ្ជកម្ម"], ["国际", "guójì", "international", "អន្តរជាតិ"], ["过来", "guòlái", "to come over", "មកទីនេះ"], ["过年", "guònián", "to celebrate the New Year", "ឆ្លងឆ្នាំថ្មី"], ["过去", "guòqù", "to go over; to pass", "ទៅទីនោះ; កន្លងផុត"], ["过", "guo", "particle (experience)", "និបាតបង្ហាញបទពិសោធន៍ (ធ្លាប់)"], ["海", "hǎi", "sea", "សមុទ្រ"], ["海边", "hǎi biān", "seaside", "មាត់សមុទ្រ"], ["喊", "hǎn", "to shout; to call", "ស្រែកហៅ"], ["好", "hǎo", "very; so (adv.)", "យ៉ាង... ណាស់"], ["好处", "hǎochù", "benefit; advantage", "គុណប្រយោជន៍"], ["好多", "hǎoduō", "a lot; many", "ច្រើនណាស់"], ["好久", "hǎojiǔ", "a long time", "យូរណាស់"], ["好人", "hǎorén", "good person", "មនុស្សល្អ"], ["好事", "hǎoshì", "good thing", "រឿងល្អ"], ["好像", "hǎoxiàng", "to seem; to be like", "ហាក់ដូចជា"], ["合适", "héshì", "suitable", "សមស្រប"], ["河", "hé", "river", "ទន្លេ"], ["黑", "hēi", "black", "ខ្មៅ"], ["黑板", "hēibǎn", "blackboard", "ក្ដារខៀន"], ["黑色", "hēisè", "black (color)", "ពណ៌ខ្មៅ"], ["红", "hóng", "red", "ក្រហម"], ["红色", "hóngsè", "red (color)", "ពណ៌ក្រហម"], ["后来", "hòulái", "afterwards; later", "ក្រោយមក"], ["忽然", "hūrán", "suddenly", "ស្រាប់តែ"], ["湖", "hú", "lake", "បឹង"], ["护照", "hùzhào", "passport", "លិខិតឆ្លងដែន"], ["花", "huā", "to spend (money, time)", "ចំណាយ"], ["花园", "huāyuán", "garden", "សួនផ្កា"], ["画", "huà", "to draw; picture", "គូរ; គំនូរ"], ["画家", "huàjiā", "painter", "វិចិត្រករ"], ["画儿", "huàr", "picture; drawing", "រូបគំនូរ"], ["坏处", "huàichù", "disadvantage", "គុណវិបត្តិ"], ["坏人", "huàirén", "bad person", "មនុស្សអាក្រក់"], ["欢迎", "huānyíng", "to welcome", "ស្វាគមន៍"], ["换", "huàn", "to exchange; to change", "ប្ដូរ"], ["黄", "huáng", "yellow", "លឿង"], ["黄色", "huángsè", "yellow (color)", "ពណ៌លឿង"], ["回", "huí", "m.w. for times; to return", "ដង (លើក); ត្រឡប់"], ["回国", "huí guó", "to return to one's country", "ត្រឡប់ទៅប្រទេសវិញ"], ["会", "huì", "meeting; society", "ការប្រជុំ; សមាគម"], ["活动", "huódòng", "activity; to exercise", "សកម្មភាព; ធ្វើចលនា"], ["或", "huò", "or", "ឬ"], ["或者", "huòzhě", "or; perhaps", "ឬក៏; ប្រហែល"], ["机会", "jīhuì", "opportunity; chance", "ឱកាស"], ["鸡", "jī", "chicken", "មាន់"], ["级", "jí", "grade; level", "កម្រិត; ថ្នាក់"], ["急", "jí", "anxious; urgent", "ប្រញាប់; បន្ទាន់"], ["计划", "jìhuà", "plan; to plan", "ផែនការ; គ្រោងទុក"], ["计算机", "jìsuànjī", "computer", "កុំព្យូទ័រ"], ["加", "jiā", "to add; plus", "បន្ថែម; បូក"], ["加油", "jiāyóu", "to cheer on; to refuel", "លើកទឹកចិត្ត; ចាក់សាំង"], ["家", "jiā", "-ist; -er (suffix)", "បច្ច័យអ្នកជំនាញ (អ្នក...)"], ["家庭", "jiātíng", "family; household", "គ្រួសារ"], ["家长", "jiāzhǎng", "parent; guardian", "មាតាបិតា; អាណាព្យាបាល"], ["假", "jiǎ", "fake; false", "ក្លែងក្លាយ"], ["假期", "jiàqī", "vacation; holiday", "វិស្សមកាល"], ["检查", "jiǎnchá", "to check; to inspect", "ត្រួតពិនិត្យ"], ["见到", "jiàndào", "to see; to meet", "បានជួប"], ["见过", "jiànguo", "to have seen; to have met", "ធ្លាប់ជួប"], ["件", "jiàn", "m.w. for items; piece", "លក្ខណនាមរបស់; ដុំ"], ["健康", "jiànkāng", "healthy; health", "មានសុខភាពល្អ; សុខភាព"], ["讲", "jiǎng", "to speak; to tell", "និយាយ; ប្រាប់"], ["讲话", "jiǎnghuà", "to speak; to give a talk", "ថ្លែងសុន្ទរកថា"], ["交", "jiāo", "to hand over; to make (friends)", "ប្រគល់; រាប់អានជាមិត្ត"], ["交给", "jiāo gěi", "to hand to; to submit to", "ប្រគល់ជូន"], ["交朋友", "jiāo péngyou", "to make friends", "ចងមិត្ត"], ["交通", "jiāotōng", "traffic; transportation", "ចរាចរណ៍; ការដឹកជញ្ជូន"], ["角", "jiǎo", "angle; corner; 10 cents", "ជ្រុង; ១០ សេន"], ["角度", "jiǎodù", "angle; point of view", "មុំមើល"], ["饺子", "jiǎozi", "dumpling", "គាវ"], ["脚", "jiǎo", "foot", "ជើង"], ["叫作", "jiàozuò", "to be called", "ហៅថា"], ["教师", "jiàoshī", "teacher", "គ្រូបង្រៀន"], ["教室", "jiàoshì", "classroom", "បន្ទប់រៀន"], ["教学", "jiàoxué", "teaching", "ការបង្រៀន"], ["教育", "jiàoyù", "education", "ការអប់រំ"], ["接", "jiē", "to pick up; to receive", "ទៅទទួល; ទទួល"], ["接到", "jiēdào", "to receive; to get", "បានទទួល"], ["接受", "jiēshòu", "to accept", "ទទួលយក"], ["接下来", "jiēxiàlái", "next; following", "បន្ទាប់មកទៀត"], ["接着", "jiēzhe", "then; to carry on", "បន្ទាប់មក; បន្ត"], ["街", "jiē", "street", "ផ្លូវក្នុងទីក្រុង"], ["节", "jié", "festival; section; m.w. for classes", "ពិធីបុណ្យ; វគ្គ; ម៉ោងសិក្សា"], ["节目", "jiémù", "program; show", "កម្មវិធី"], ["节日", "jiérì", "holiday; festival", "ថ្ងៃបុណ្យ"], ["结果", "jiéguǒ", "result; outcome", "លទ្ធផល"], ["借", "jiè", "to borrow; to lend", "ខ្ចី; ឲ្យខ្ចី"], ["斤", "jīn", "half a kilogram (jin)", "ជីន (កន្លះគីឡូ)"], ["今后", "jīnhòu", "from now on", "ពីពេលនេះតទៅ"], ["进入", "jìnrù", "to enter", "ចូលទៅក្នុង"], ["进行", "jìnxíng", "to carry out; to conduct", "អនុវត្ត; ដំណើរការ"], ["近", "jìn", "near; close", "ជិត"], ["经常", "jīngcháng", "often; frequently", "ញឹកញាប់"], ["经过", "jīngguò", "to pass through; via", "ឆ្លងកាត់; តាមរយៈ"], ["经理", "jīnglǐ", "manager", "អ្នកគ្រប់គ្រង"], ["酒", "jiǔ", "alcohol; liquor", "ស្រា"], ["酒店", "jiǔdiàn", "hotel", "សណ្ឋាគារ"], ["就要", "jiùyào", "about to; will soon", "ជិតនឹង"], ["举", "jǔ", "to raise; to lift", "លើក"], ["举手", "jǔshǒu", "to raise one's hand", "លើកដៃ"], ["举行", "jǔxíng", "to hold (an event)", "រៀបចំធ្វើ (ព្រឹត្តិការណ៍)"], ["句", "jù", "sentence", "ប្រយោគ"], ["句子", "jùzi", "sentence", "ប្រយោគ"], ["卡", "kǎ", "card", "កាត"], ["开机", "kāijī", "to turn on (a device)", "បើកម៉ាស៊ីន"], ["开心", "kāixīn", "happy; to feel good", "សប្បាយចិត្ត"], ["开学", "kāixué", "school starts; to start school", "ចូលរៀន (ដើមឆមាស)"], ["看法", "kànfǎ", "view; opinion", "យោបល់"], ["考生", "kǎoshēng", "exam candidate", "បេក្ខជនប្រឡង"], ["靠", "kào", "to lean on; to depend on", "ផ្អែក; ពឹងលើ"], ["科", "kē", "branch of study; department", "ផ្នែក; មុខវិជ្ជា"], ["科学", "kēxué", "science", "វិទ្យាសាស្ត្រ"], ["可爱", "kě'ài", "cute; lovely", "គួរឲ្យស្រលាញ់"], ["可能", "kěnéng", "possible; maybe", "ប្រហែល; អាចទៅរួច"], ["可怕", "kěpà", "scary; frightening", "គួរឲ្យខ្លាច"], ["可是", "kěshì", "but; however", "ប៉ុន្តែ"], ["可以", "kěyǐ", "can; may; OK", "អាច; បាន"], ["克", "kè", "gram", "ក្រាម"], ["刻", "kè", "quarter of an hour; moment", "មួយភាគបួនម៉ោង; ខណៈ"], ["客人", "kèrén", "guest; visitor", "ភ្ញៀវ"], ["课堂", "kètáng", "classroom; class session", "ក្នុងថ្នាក់រៀន"], ["空气", "kōngqì", "air", "ខ្យល់អាកាស"], ["哭", "kū", "to cry", "យំ"], ["快餐", "kuàicān", "fast food", "អាហាររហ័ស"], ["快点儿", "kuài diǎnr", "hurry up", "លឿនឡើង"], ["快乐", "kuàilè", "happy; joyful", "រីករាយ"], ["快要", "kuàiyào", "about to; nearly", "ជិតនឹង"], ["筷子", "kuàizi", "chopsticks", "ចង្កឹះ"], ["拉", "lā", "to pull; to drag", "ទាញ; អូស"], ["来自", "láizì", "to come from", "មកពី"], ["蓝", "lán", "blue", "ខៀវ"], ["蓝色", "lánsè", "blue (color)", "ពណ៌ខៀវ"], ["篮球", "lánqiú", "basketball", "បាល់បោះ"], ["老", "lǎo", "always; very", "ជានិច្ច; ខ្លាំង"], ["老", "lǎo", "prefix before a surname", "បុព្វបទដាក់មុខនាមត្រកូល"], ["老年", "lǎonián", "old age; the elderly", "វ័យចាស់"], ["老朋友", "lǎo péngyou", "old friend", "មិត្តចាស់"], ["老是", "lǎoshì", "always; keep on", "តែងតែ"], ["离", "lí", "from (distance); to leave", "ឆ្ងាយពី; ចាកចេញ"], ["离开", "líkāi", "to leave; to depart", "ចាកចេញ"], ["礼物", "lǐwù", "gift; present", "កាដូ"], ["里头", "lǐtou", "inside", "ខាងក្នុង"], ["理想", "lǐxiǎng", "ideal; dream", "ឧត្តមគតិ; ក្ដីស្រមៃ"], ["例如", "lìrú", "for example", "ឧទាហរណ៍ដូចជា"], ["例子", "lìzi", "example", "ឧទាហរណ៍"], ["脸", "liǎn", "face", "មុខ"], ["练", "liàn", "to practice", "ហាត់"], ["练习", "liànxí", "to practice; exercise", "លំហាត់; អនុវត្ត"], ["凉", "liáng", "cool; cold", "ត្រជាក់"], ["凉快", "liángkuai", "nice and cool", "ត្រជាក់ស្រួល"], ["两", "liǎng", "two; m.w.", "ពីរ; លក្ខណនាម"], ["亮", "liàng", "bright; to shine", "ភ្លឺ"], ["辆", "liàng", "m.w. for vehicles", "លក្ខណនាមយានយន្ត"], ["零下", "líng xià", "below zero", "ក្រោមសូន្យ"], ["留", "liú", "to stay; to keep", "នៅ; ទុក"], ["留下", "liúxia", "to leave behind", "ទុកចោល; បន្សល់ទុក"], ["留学生", "liúxuéshēng", "international student", "និស្សិតបរទេស"], ["流", "liú", "to flow", "ហូរ"], ["流利", "liúlì", "fluent", "ស្ទាត់ជំនាញ"], ["流行", "liúxíng", "popular; fashionable", "ពេញនិយម"], ["路边", "lù biān", "roadside", "ចិញ្ចើមផ្លូវ"], ["旅客", "lǚkè", "traveler; guest", "អ្នកដំណើរ"], ["旅行", "lǚxíng", "to travel; trip", "ធ្វើដំណើរ"], ["旅游", "lǚyóu", "to travel; tourism", "ទេសចរណ៍"], ["绿", "lǜ", "green", "បៃតង"], ["绿色", "lǜsè", "green (color)", "ពណ៌បៃតង"], ["卖", "mài", "to sell", "លក់"], ["满", "mǎn", "full; to fill", "ពេញ; បំពេញ"], ["满意", "mǎnyì", "satisfied", "ពេញចិត្ត"], ["猫", "māo", "cat", "ឆ្មា"], ["米", "mǐ", "meter", "ម៉ែត្រ"], ["面", "miàn", "noodles; surface; face", "មី; ផ្ទៃ; មុខ"], ["面", "miàn", "surface; side; face", "ផ្ទៃ; ខាង; មុខ"], ["面前", "miànqián", "in front of", "នៅចំពោះមុខ"], ["名", "míng", "name; m.w. for people", "ឈ្មោះ; លក្ខណនាមមនុស្ស"], ["名称", "míngchēng", "name; title", "ឈ្មោះ; ចំណងជើង"], ["名单", "míngdān", "name list", "បញ្ជីឈ្មោះ"], ["明星", "míngxīng", "star; celebrity", "តារាល្បី"], ["目的", "mùdì", "purpose; goal", "គោលបំណង"], ["拿出", "náchū", "to take out", "យកចេញមក"], ["拿到", "nádào", "to get; to receive", "យកបាន; ទទួលបាន"], ["那", "nà", "then; in that case", "បើដូច្នោះ"], ["那会儿", "nàhuìr", "at that time", "កាលនោះ"], ["那么", "nàme", "so; like that", "ដូច្នេះ"], ["那时候", "nà shíhou", "at that time", "ពេលនោះ"], ["那样", "nàyàng", "that way; like that", "បែបនោះ"], ["南方", "nánfāng", "south; the South", "ភាគខាងត្បូង"], ["难过", "nánguò", "sad; upset", "ពិបាកចិត្ត"], ["难看", "nánkàn", "ugly; embarrassing", "អាក្រក់មើល; អាម៉ាស់"], ["难受", "nánshòu", "to feel unwell; uncomfortable", "មិនស្រួលខ្លួន"], ["难题", "nántí", "hard problem", "បញ្ហាពិបាក"], ["难听", "nántīng", "unpleasant to hear", "ស្ដាប់មិនពីរោះ"], ["能够", "nénggòu", "to be able to", "អាចធ្វើបាន"], ["年级", "niánjí", "grade; year (in school)", "កម្រិតថ្នាក់"], ["年轻", "niánqīng", "young", "ក្មេង (វ័យ)"], ["鸟", "niǎo", "bird", "បក្សី"], ["弄", "nòng", "to do; to play with", "ធ្វើ; លេង"], ["努力", "nǔlì", "to work hard; effort", "ខិតខំ"], ["爬", "pá", "to climb; to crawl", "ឡើង; វារ"], ["爬山", "pá shān", "to go hiking", "ឡើងភ្នំ"], ["怕", "pà", "to be afraid of", "ខ្លាច"], ["排", "pái", "row; line; to arrange", "ជួរ; រៀបចំ"], ["排队", "páiduì", "to line up; to queue", "តម្រង់ជួរ"], ["排球", "páiqiú", "volleyball", "បាល់ទះ"], ["碰", "pèng", "to touch; to bump into", "ប៉ះ; ទង្គិច"], ["碰到", "pèngdào", "to run into", "ជួបប្រទះ"], ["碰见", "pèngjiàn", "to meet by chance", "ជួបដោយចៃដន្យ"], ["篇", "piān", "m.w. for articles", "លក្ខណនាមអត្ថបទ"], ["便宜", "piányi", "cheap", "ថោក"], ["片", "piàn", "slice; piece", "ចំណិត; ដុំស្ដើង"], ["漂亮", "piàoliang", "beautiful; pretty", "ស្អាត"], ["平", "píng", "flat; level", "រាបស្មើ"], ["平安", "píng'ān", "safe and sound", "សុខសាន្ត"], ["平常", "píngcháng", "usually; ordinary", "ធម្មតា"], ["平等", "píngděng", "equal; equality", "សមភាព; ស្មើភាព"], ["平时", "píngshí", "usually; normally", "ធម្មតា; ជាប្រចាំ"], ["瓶", "píng", "bottle", "ដប"], ["瓶子", "píngzi", "bottle", "ដប"], ["普通", "pǔtōng", "ordinary; common", "សាមញ្ញ"], ["普通话", "pǔtōnghuà", "Mandarin Chinese", "ភាសាចិនកុកងឺ"], ["其他", "qítā", "other", "ផ្សេងទៀត"], ["其中", "qízhōng", "among them", "ក្នុងចំណោមនោះ"], ["骑", "qí", "to ride", "ជិះ"], ["骑车", "qí chē", "to ride a bike", "ជិះកង់"], ["起飞", "qǐfēi", "to take off (a plane)", "ហោះឡើង"], ["气", "qì", "air; gas; anger", "ខ្យល់; ឧស្ម័ន; ខឹង"], ["气温", "qìwēn", "air temperature", "សីតុណ្ហភាពខ្យល់"], ["千", "qiān", "thousand", "ពាន់"], ["千克", "qiānkè", "kilogram", "គីឡូក្រាម"], ["前年", "qiánnián", "the year before last", "ឆ្នាំមុនម៉្ងៃ"], ["墙", "qiáng", "wall", "ជញ្ជាំង"], ["青年", "qīngnián", "youth; young people", "យុវជន"], ["青少年", "qīngshàonián", "teenagers", "យុវវ័យជំទង់"], ["轻", "qīng", "light (weight)", "ស្រាល"], ["清楚", "qīngchu", "clear", "ច្បាស់"], ["晴", "qíng", "sunny; clear", "មេឃស្រឡះ"], ["晴天", "qíngtiān", "sunny day", "ថ្ងៃមេឃស្រឡះ"], ["请客", "qǐngkè", "to treat (someone to a meal)", "ប៉ាវ (ចេញលុយហូបបាយ)"], ["请求", "qǐngqiú", "to request; request", "ស្នើសុំ; សំណើ"], ["秋天", "qiūtiān", "autumn", "រដូវស្លឹកឈើជ្រុះ"], ["求", "qiú", "to beg; to seek", "អង្វរ; ស្វែងរក"], ["球场", "qiúchǎng", "sports field", "ទីលានបាល់"], ["球队", "qiúduì", "ball team", "ក្រុមបាល់"], ["球鞋", "qiúxié", "sneakers", "ស្បែកជើងកីឡា"], ["取", "qǔ", "to take; to fetch", "យក; ដក"], ["取得", "qǔdé", "to obtain; to achieve", "ទទួលបាន; សម្រេចបាន"], ["全", "quán", "all; whole", "ទាំងមូល"], ["全部", "quánbù", "all; the whole", "ទាំងអស់"], ["全国", "quánguó", "nationwide", "ទូទាំងប្រទេស"], ["全家", "quánjiā", "whole family", "គ្រួសារទាំងមូល"], ["全年", "quánnián", "whole year", "ពេញមួយឆ្នាំ"], ["全身", "quánshēn", "whole body", "ពេញខ្លួន"], ["全体", "quántǐ", "all (members)", "ទាំងអស់គ្នា"], ["然后", "ránhòu", "then; after that", "បន្ទាប់មក"], ["让", "ràng", "to let; to make", "ឲ្យ; អនុញ្ញាត"], ["热情", "rèqíng", "warm; enthusiastic", "រួសរាយរាក់ទាក់"], ["人口", "rénkǒu", "population", "ប្រជាជន"], ["人们", "rénmen", "people", "មនុស្ស"], ["人数", "rénshù", "number of people", "ចំនួនមនុស្ស"], ["认为", "rènwéi", "to think that; to consider", "គិតថា; យល់ថា"], ["日报", "rìbào", "daily newspaper", "កាសែតប្រចាំថ្ងៃ"], ["日子", "rìzi", "day; days; life", "ថ្ងៃ; ជីវភាពប្រចាំថ្ងៃ"], ["如果", "rúguǒ", "if", "ប្រសិនបើ"], ["入口", "rùkǒu", "entrance", "ច្រកចូល"], ["商量", "shāngliang", "to discuss", "ពិគ្រោះ"], ["商人", "shāngrén", "businessman", "ពាណិជ្ជករ"], ["上周", "shàng zhōu", "last week", "សប្ដាហ៍មុន"], ["少数", "shǎoshù", "minority", "ភាគតិច"], ["少年", "shàonián", "teenager", "ក្មេងជំទង់"], ["身边", "shēnbiān", "at one's side; nearby", "នៅក្បែរខ្លួន"], ["什么样", "shénmeyàng", "what kind of", "បែបណា"], ["生", "shēng", "to give birth; to be born", "បង្កើត; កើត"], ["生词", "shēngcí", "new word", "ពាក្យថ្មី"], ["生活", "shēnghuó", "life; to live", "ជីវភាព; រស់នៅ"], ["声音", "shēngyīn", "sound; voice", "សំឡេង"], ["省", "shěng", "province", "ខេត្ត"], ["省", "shěng", "to save; to omit", "សន្សំ; កាត់ចោល"], ["十分", "shífēn", "very; fully", "ខ្លាំងណាស់"], ["实际", "shíjì", "actual; reality", "ជាក់ស្ដែង"], ["实习", "shíxí", "internship; to intern", "កម្មសិក្សា"], ["实现", "shíxiàn", "to realize; to achieve", "សម្រេចបាន"], ["实在", "shízài", "really; honestly", "ពិតជា"], ["实在", "shízai", "honest; down-to-earth", "ស្មោះត្រង់"], ["食物", "shíwù", "food", "ចំណីអាហារ"], ["使用", "shǐyòng", "to use", "ប្រើប្រាស់"], ["市", "shì", "city", "ទីក្រុង"], ["市长", "shìzhǎng", "mayor", "អភិបាលក្រុង"], ["事情", "shìqing", "matter; thing", "រឿងរ៉ាវ"], ["收", "shōu", "to receive; to collect", "ទទួល; ប្រមូល"], ["收到", "shōudào", "to receive", "បានទទួល"], ["收入", "shōurù", "income", "ប្រាក់ចំណូល"], ["手表", "shǒubiǎo", "wristwatch", "នាឡិកាដៃ"], ["受到", "shòudào", "to receive; to be subject to", "ទទួលរង"], ["舒服", "shūfu", "comfortable", "ស្រួល; សុខស្រួល"], ["熟", "shú / shóu", "ripe; familiar", "ទុំ; ស្គាល់ច្បាស់"], ["数", "shǔ", "to count; number", "រាប់"], ["数字", "shùzì", "number; digit", "លេខ"], ["水平", "shuǐpíng", "level; standard", "កម្រិត"], ["顺利", "shùnlì", "smooth; successful", "រលូន"], ["说明", "shuōmíng", "to explain; explanation", "ពន្យល់"], ["司机", "sījī", "driver", "អ្នកបើកបរ"], ["送到", "sòngdào", "to deliver to", "ដឹកជូនដល់"], ["送给", "sòng gěi", "to give (as a gift)", "ជូនជាកាដូ"], ["算", "suàn", "to count; to calculate", "គណនា; រាប់"], ["虽然", "suīrán", "although", "ទោះបីជា"], ["随便", "suíbiàn", "casual; as you like", "តាមចិត្ត"], ["随时", "suíshí", "at any time", "គ្រប់ពេល"], ["所以", "suǒyǐ", "so; therefore", "ដូច្នេះ"], ["所有", "suǒyǒu", "all; every", "ទាំងអស់"], ["它", "tā", "it", "វា"], ["它们", "tāmen", "they (things)", "ពួកវា"], ["太太", "tàitai", "Mrs.; wife", "លោកស្រី; ប្រពន្ធ"], ["太阳", "tàiyáng", "sun", "ព្រះអាទិត្យ"], ["态度", "tàidù", "attitude", "ឥរិយាបថ"], ["讨论", "tǎolùn", "to discuss", "ពិភាក្សា"], ["套", "tào", "set; suit", "ឈុត"], ["特别", "tèbié", "special; especially", "ពិសេស"], ["特点", "tèdiǎn", "characteristic", "លក្ខណៈពិសេស"], ["疼", "téng", "painful; to hurt", "ឈឺ"], ["提", "tí", "to carry; to mention", "យួរ; លើកឡើង"], ["提出", "tíchū", "to put forward; to raise", "ដាក់ចេញ; លើកឡើង"], ["提到", "tídào", "to mention", "និយាយដល់"], ["提高", "tígāo", "to improve; to raise", "បង្កើនឲ្យប្រសើរ"], ["题", "tí", "topic; question", "ប្រធានបទ; សំណួរ"], ["体育", "tǐyù", "sports; physical education", "កីឡា; អប់រំកាយ"], ["体育场", "tǐyùchǎng", "stadium", "ពហុកីឡដ្ឋាន"], ["体育馆", "tǐyùguǎn", "gym; sports hall", "សាលកីឡា"], ["天上", "tiānshàng", "in the sky", "លើមេឃ"], ["条", "tiáo", "strip; m.w. for long things", "ខ្សែ; លក្ខណនាមរបស់វែង"], ["条件", "tiáojiàn", "condition; requirement", "លក្ខខណ្ឌ"], ["听讲", "tīngjiǎng", "to attend a lecture", "ស្ដាប់ការបង្រៀន"], ["听说", "tīngshuō", "to hear that", "ឮថា"], ["停", "tíng", "to stop", "ឈប់"], ["停车", "tíngchē", "to park", "ចតឡាន"], ["停车场", "tíngchēchǎng", "parking lot", "ចំណតរថយន្ត"], ["挺", "tǐng", "rather; quite", "គួរសម; ណាស់"], ["挺好", "tǐng hǎo", "pretty good", "ល្អគួរសម"], ["通", "tōng", "to go through; open", "ឆ្លងកាត់; បើកចំហ"], ["通过", "tōngguò", "by means of; to pass", "តាមរយៈ; ឆ្លងផុត"], ["通知", "tōngzhī", "to notify; notice", "ជូនដំណឹង; សេចក្ដីជូនដំណឹង"], ["同时", "tóngshí", "at the same time", "ក្នុងពេលជាមួយគ្នា"], ["同事", "tóngshì", "colleague", "មិត្តរួមការងារ"], ["同样", "tóngyàng", "same; in the same way", "ដូចគ្នា"], ["头", "tóu", "head; m.w. for cattle", "ក្បាល; លក្ខណនាមគោក្របី"], ["头", "tou", "suffix (as in 里头)", "បច្ច័យ (ដូចក្នុង 里头)"], ["头发", "tóufa", "hair", "សក់"], ["图片", "túpiàn", "picture; image", "រូបភាព"], ["推", "tuī", "to push", "រុញ"], ["腿", "tuǐ", "leg", "ជើង (ទាំងមូល)"], ["外地", "wàidì", "other places; out of town", "ក្រៅតំបន់"], ["外卖", "wàimài", "takeaway; food delivery", "ម្ហូបខ្ចប់; ដឹកអាហារ"], ["完", "wán", "to finish; to be over", "ចប់"], ["完成", "wánchéng", "to complete", "បំពេញឲ្យចប់"], ["完全", "wánquán", "completely", "ទាំងស្រុង"], ["晚安", "wǎn'ān", "good night", "រាត្រីសួស្ដី"], ["晚报", "wǎnbào", "evening paper", "កាសែតពេលល្ងាច"], ["晚餐", "wǎncān", "dinner; supper", "អាហារពេលល្ងាច"], ["晚会", "wǎnhuì", "evening party", "ពិធីជប់លៀងពេលល្ងាច"], ["碗", "wǎn", "bowl", "ចានគោម"], ["万", "wàn", "ten thousand", "មួយម៉ឺន"], ["网", "wǎng", "net; web", "បណ្ដាញ; សំណាញ់"], ["网球", "wǎngqiú", "tennis", "កីឡាតេនីស"], ["网站", "wǎngzhàn", "website", "គេហទំព័រ"], ["往", "wǎng", "toward; to go to", "ឆ្ពោះទៅ"], ["为", "wèi", "for; because of", "ដើម្បី; ដោយសារ"], ["为什么", "wèi shénme", "why", "ហេតុអ្វី"], ["位", "wèi", "m.w. for people (polite)", "លក្ខណនាមមនុស្ស (គួរសម)"], ["味道", "wèidào", "taste; flavor", "រសជាតិ"], ["喂", "wèi", "hello (on phone); hey", "អាឡូ; ហេ"], ["温度", "wēndù", "temperature", "សីតុណ្ហភាព"], ["闻", "wén", "to smell", "ហិតក្លិន"], ["问路", "wènlù", "to ask the way", "សួរផ្លូវ"], ["问题", "wèntí", "question; problem", "សំណួរ; បញ្ហា"], ["午餐", "wǔcān", "lunch", "អាហារថ្ងៃត្រង់"], ["午睡", "wǔshuì", "nap; siesta", "ដេកថ្ងៃ"], ["西北", "xīběi", "northwest", "ពាយ័ព្យ"], ["西餐", "xīcān", "Western food", "ម្ហូបបស្ចិមប្រទេស"], ["西方", "xīfāng", "the West", "លោកខាងលិច"], ["西南", "xīnán", "southwest", "និរតី"], ["西医", "xīyī", "Western medicine", "ពេទ្យបែបបស្ចិមប្រទេស"], ["习惯", "xíguàn", "habit; to be used to", "ទម្លាប់; ស៊ាំ"], ["洗衣机", "xǐyījī", "washing machine", "ម៉ាស៊ីនបោកគក់"], ["洗澡", "xǐzǎo", "to take a bath", "ងូតទឹក"], ["下", "xià", "m.w. for times; down", "ដង (លើក); ក្រោម"], ["下雪", "xià xuě", "to snow", "ធ្លាក់ព្រិល"], ["下周", "xià zhōu", "next week", "សប្ដាហ៍ក្រោយ"], ["夏天", "xiàtiān", "summer", "រដូវក្ដៅ"], ["相同", "xiāngtóng", "the same", "ដូចគ្នា"], ["相信", "xiāngxìn", "to believe; to trust", "ជឿ; ទុកចិត្ត"], ["响", "xiǎng", "to make a sound; loud", "បន្លឺសំឡេង; ឮខ្លាំង"], ["想到", "xiǎngdào", "to think of", "គិតដល់"], ["想法", "xiǎngfǎ", "idea; thought", "គំនិត"], ["想起", "xiǎngqǐ", "to recall", "នឹកឃើញ"], ["向", "xiàng", "toward; direction", "ឆ្ពោះទៅ"], ["相机", "xiàngjī", "camera", "ម៉ាស៊ីនថតរូប"], ["像", "xiàng", "to resemble; like", "ស្រដៀង; ដូចជា"], ["小", "xiǎo", "prefix before a surname", "បុព្វបទដាក់មុខនាមត្រកូល"], ["小声", "xiǎo shēng", "in a low voice", "សំឡេងតិចៗ"], ["小时候", "xiǎoshíhou", "when one was a child", "ពេលនៅតូច"], ["小说", "xiǎoshuō", "novel; fiction", "ប្រលោមលោក"], ["小心", "xiǎoxīn", "to be careful", "ប្រុងប្រយ័ត្ន"], ["小组", "xiǎozǔ", "group; team", "ក្រុមតូច"], ["校园", "xiàoyuán", "campus", "បរិវេណសាលា"], ["校长", "xiàozhǎng", "principal; headmaster", "នាយកសាលា"], ["笑话", "xiàohua", "joke", "រឿងកំប្លែង"], ["笑话儿", "xiàohuar", "joke", "រឿងកំប្លែង"], ["鞋", "xié", "shoe", "ស្បែកជើង"], ["心里", "xīnlǐ", "in one's heart", "ក្នុងចិត្ត"], ["心情", "xīnqíng", "mood; feeling", "អារម្មណ៍"], ["心中", "xīnzhōng", "in one's heart", "ក្នុងដួងចិត្ត"], ["新闻", "xīnwén", "news", "ព័ត៌មាន"], ["信", "xìn", "letter; to believe", "សំបុត្រ; ជឿ"], ["信号", "xìnhào", "signal", "សញ្ញា"], ["信息", "xìnxī", "information", "ព័ត៌មាន"], ["信心", "xìnxīn", "confidence", "ទំនុកចិត្ត"], ["信用卡", "xìnyòngkǎ", "credit card", "កាតឥណទាន"], ["星星", "xīngxing", "star", "ផ្កាយ"], ["行动", "xíngdòng", "action; to take action", "សកម្មភាព; ចាត់វិធានការ"], ["行人", "xíngrén", "pedestrian", "អ្នកថ្មើរជើង"], ["行为", "xíngwéi", "behavior", "អាកប្បកិរិយា"], ["姓", "xìng", "surname; to be surnamed", "ត្រកូល"], ["姓名", "xìngmíng", "full name", "ឈ្មោះពេញ"], ["休假", "xiūjià", "to take a vacation", "ឈប់សម្រាក"], ["许多", "xǔduō", "many; a lot of", "ច្រើនណាស់"], ["选", "xuǎn", "to choose", "ជ្រើសរើស"], ["学期", "xuéqī", "semester", "ឆមាស"], ["雪", "xuě", "snow", "ព្រិល"], ["颜色", "yánsè", "color", "ពណ៌"], ["眼", "yǎn", "eye", "ភ្នែក"], ["眼睛", "yǎnjing", "eye", "ភ្នែក"], ["养", "yǎng", "to raise; to keep", "ចិញ្ចឹម"], ["样子", "yàngzi", "appearance; manner", "រូបរាង; ឫកពារ"], ["要求", "yāoqiú", "to require; requirement", "តម្រូវ; តម្រូវការ"], ["药", "yào", "medicine", "ថ្នាំ"], ["药店", "yàodiàn", "pharmacy", "ឱសថស្ថាន"], ["药片", "yàopiàn", "pill; tablet", "ថ្នាំគ្រាប់"], ["药水", "yàoshuǐ", "liquid medicine", "ថ្នាំទឹក"], ["也许", "yěxǔ", "perhaps; maybe", "ប្រហែលជា"], ["夜", "yè", "night", "យប់"], ["夜里", "yèlǐ", "at night", "ពេលយប់"], ["一部分", "yí bùfen", "a part of", "មួយផ្នែក"], ["一定", "yídìng", "surely; must", "ប្រាកដជា"], ["一共", "yígòng", "altogether", "សរុបទាំងអស់"], ["一会儿", "yíhuìr", "in a moment; a while", "មួយភ្លែតទៀត"], ["一路平安", "yílùpíng'ān", "have a safe trip", "ធ្វើដំណើរដោយសុវត្ថិភាព"], ["一路顺风", "yílùshùnfēng", "bon voyage", "សូមឲ្យធ្វើដំណើរដោយសុវត្ថិភាព"], ["已经", "yǐjīng", "already", "រួចហើយ"], ["以后", "yǐhòu", "after; later", "ក្រោយមក"], ["以前", "yǐqián", "before; ago", "ពីមុន"], ["以上", "yǐshàng", "above; over", "ខាងលើ; លើសពី"], ["以外", "yǐwài", "besides; outside of", "ក្រៅពី"], ["以为", "yǐwéi", "to think (mistakenly)", "ស្មានថា (ខុស)"], ["以下", "yǐxià", "below; under", "ខាងក្រោម"], ["椅子", "yǐzi", "chair", "កៅអី"], ["一般", "yìbān", "general; ordinary", "ទូទៅ; ធម្មតា"], ["一点点", "yì diǎndiǎn", "a little bit", "តិចតួច"], ["一生", "yìshēng", "all one's life", "ពេញមួយជីវិត"], ["一直", "yìzhí", "all along; straight", "រហូត; ត្រង់"], ["亿", "yì", "hundred million", "មួយរយលាន"], ["意见", "yìjiàn", "opinion; objection", "មតិ; ការជំទាស់"], ["意思", "yìsi", "meaning; idea", "អត្ថន័យ"], ["因为", "yīnwèi", "because", "ពីព្រោះ"], ["阴", "yīn", "overcast; cloudy", "ស្រទំ"], ["阴天", "yīntiān", "cloudy day", "ថ្ងៃមេឃស្រទំ"], ["音节", "yīnjié", "syllable", "ព្យាង្គ"], ["音乐", "yīnyuè", "music", "តន្ត្រី"], ["音乐会", "yīnyuèhuì", "concert", "ការប្រគំតន្ត្រី"], ["银行", "yínháng", "bank", "ធនាគារ"], ["银行卡", "yínhángkǎ", "bank card", "កាតធនាគារ"], ["应该", "yīnggāi", "should; ought to", "គួរតែ"], ["英文", "Yīngwén", "English (language)", "ភាសាអង់គ្លេស (សរសេរ)"], ["英语", "Yīngyǔ", "English", "ភាសាអង់គ្លេស"], ["影片", "yǐngpiàn", "movie; film", "ខ្សែភាពយន្ត"], ["影响", "yǐngxiǎng", "to influence; influence", "ជះឥទ្ធិពល"], ["永远", "yǒngyuǎn", "forever", "ជារៀងរហូត"], ["油", "yóu", "oil; fuel", "ប្រេង"], ["游客", "yóukè", "tourist", "ភ្ញៀវទេសចរ"], ["友好", "yǒuhǎo", "friendly", "រួសរាយជាមិត្ត"], ["有空儿", "yǒukòngr", "to have free time", "មានពេលទំនេរ"], ["有人", "yǒu rén", "someone; there are people", "មាននរណាម្នាក់"], ["有(一)点儿", "yǒu(yì)diǎnr", "a little", "បន្តិច"], ["有意思", "yǒu yìsi", "interesting", "គួរឲ្យចាប់អារម្មណ៍"], ["又", "yòu", "again; also", "ម្ដងទៀត"], ["鱼", "yú", "fish", "ត្រី"], ["语言", "yǔyán", "language", "ភាសា"], ["原来", "yuánlái", "originally; so it was", "ពីដើម; ស្រាប់តែដឹងថា"], ["原因", "yuányīn", "reason; cause", "មូលហេតុ"], ["院", "yuàn", "courtyard; institute", "ទីធ្លា; វិទ្យាស្ថាន"], ["院长", "yuànzhǎng", "dean; head", "ព្រឹទ្ធបុរស; នាយក"], ["院子", "yuànzi", "yard; courtyard", "ទីធ្លាផ្ទះ"], ["愿意", "yuànyì", "willing; to be willing", "ស្ម័គ្រចិត្ត"], ["月份", "yuèfèn", "month (of a year)", "ខែ (ក្នុងឆ្នាំ)"], ["月亮", "yuèliang", "moon", "ព្រះចន្ទ"], ["越", "yuè", "more; the more", "កាន់តែ"], ["越来越", "yuè lái yuè", "more and more", "កាន់តែ... ឡើង"], ["云", "yún", "cloud", "ពពក"], ["运动", "yùndòng", "sports; exercise", "កីឡា; ហាត់ប្រាណ"], ["咱", "zán", "we; us (inclusive)", "យើង (រួមអ្នកស្ដាប់)"], ["咱们", "zánmen", "we; us (inclusive)", "ពួកយើង (រួមអ្នកស្ដាប់)"], ["脏", "zāng", "dirty", "កខ្វក់"], ["早餐", "zǎocān", "breakfast", "អាហារពេលព្រឹក"], ["早晨", "zǎochen", "early morning", "ព្រឹកព្រលឹម"], ["早就", "zǎo jiù", "long ago; already", "តាំងពីយូរហើយ"], ["怎么办", "zěnme bàn", "what to do", "ធ្វើយ៉ាងម៉េច"], ["怎么样", "zěnmeyàng", "how about it", "យ៉ាងម៉េចដែរ"], ["怎样", "zěnyàng", "how; in what way", "យ៉ាងដូចម្ដេច"], ["占", "zhàn", "to occupy; to take up", "កាន់កាប់; ស៊ីកន្លែង"], ["站", "zhàn", "to stand; station", "ឈរ; ស្ថានីយ"], ["站住", "zhànzhù", "to stand still; to halt", "ឈប់ឈរ"], ["长", "zhǎng", "to grow; to be born", "ដុះ; លូតលាស់"], ["长大", "zhǎngdà", "to grow up", "ធំពេញវ័យ"], ["找出", "zhǎochū", "to find out", "រកឲ្យឃើញ"], ["照顾", "zhàogù", "to take care of", "មើលថែ"], ["照片", "zhàopiàn", "photo", "រូបថត"], ["照相", "zhàoxiàng", "to take a photo", "ថតរូប"], ["这么", "zhème", "so; such", "ដូច្នេះ; យ៉ាងនេះ"], ["这时候", "zhè shíhou", "at this time", "ពេលនេះ"], ["这样", "zhèyàng", "this way; like this", "បែបនេះ"], ["真正", "zhēnzhèng", "real; genuine", "ពិតប្រាកដ"], ["正常", "zhèngcháng", "normal", "ធម្មតា; ប្រក្រតី"], ["正好", "zhènghǎo", "just right; happen to", "ល្មមត្រូវ; ចៃដន្យចំ"], ["正确", "zhèngquè", "correct", "ត្រឹមត្រូវ"], ["正是", "zhèng shì", "it is precisely", "គឺពិតជា"], ["直接", "zhíjiē", "direct; directly", "ដោយផ្ទាល់"], ["只", "zhǐ", "only; m.w. for animals", "ត្រឹមតែ; លក្ខណនាមសត្វ"], ["只能", "zhǐ néng", "can only", "អាចតែ"], ["只要", "zhǐyào", "as long as", "ឲ្យតែ"], ["纸", "zhǐ", "paper", "ក្រដាស"], ["中餐", "zhōngcān", "Chinese food", "ម្ហូបចិន"], ["中级", "zhōngjí", "intermediate level", "កម្រិតមធ្យម"], ["中年", "zhōngnián", "middle age", "វ័យកណ្ដាល"], ["中小学", "zhōngxiǎoxué", "primary and middle school", "បឋម និងមធ្យមសិក្សា"], ["中心", "zhōngxīn", "center", "មជ្ឈមណ្ឌល"], ["中医", "zhōngyī", "traditional Chinese medicine", "វេជ្ជសាស្ត្របុរាណចិន"], ["重点", "zhòngdiǎn", "key point; emphasis", "ចំណុចសំខាន់"], ["重视", "zhòngshì", "to attach importance to", "ផ្ដល់សារៈសំខាន់"], ["周", "zhōu", "week; cycle", "សប្ដាហ៍; វដ្ត"], ["周末", "zhōumò", "weekend", "ចុងសប្ដាហ៍"], ["周年", "zhōunián", "anniversary", "ខួបលើក"], ["主人", "zhǔrén", "host; owner", "ម្ចាស់ផ្ទះ; ម្ចាស់"], ["主要", "zhǔyào", "main; mainly", "សំខាន់; ចម្បង"], ["住房", "zhùfáng", "housing", "លំនៅដ្ឋាន"], ["住院", "zhùyuàn", "to be hospitalized", "សម្រាកព្យាបាលនៅពេទ្យ"], ["装", "zhuāng", "to pack; to install", "ច្រក; ដំឡើង"], ["准确", "zhǔnquè", "accurate", "ត្រឹមត្រូវច្បាស់លាស់"], ["自己", "zìjǐ", "oneself", "ខ្លួនឯង"], ["自行车", "zìxíngchē", "bicycle", "កង់"], ["自由", "zìyóu", "freedom; free", "សេរីភាព"], ["字典", "zìdiǎn", "character dictionary", "វចនានុក្រមអក្សរ"], ["走过", "zǒuguò", "to walk past", "ដើរកាត់"], ["走进", "zǒujìn", "to walk into", "ដើរចូល"], ["走开", "zǒukāi", "to walk away; get out of the way", "ដើរចេញ"], ["租", "zū", "to rent", "ជួល"], ["组", "zǔ", "group; to form", "ក្រុម; ផ្គុំ"], ["组成", "zǔchéng", "to form; to make up", "បង្កើតជា"], ["组长", "zǔzhǎng", "group leader", "ប្រធានក្រុម"], ["嘴", "zuǐ", "mouth", "មាត់"], ["最近", "zuìjìn", "recently", "ថ្មីៗនេះ"], ["作家", "zuòjiā", "writer; author", "អ្នកនិពន្ធ"], ["作文", "zuòwén", "composition; essay", "តែងសេចក្ដី"], ["作业", "zuòyè", "homework", "កិច្ចការផ្ទះ"], ["作用", "zuòyòng", "effect; function", "ប្រសិទ្ធភាព; មុខងារ"], ["座", "zuò", "seat; m.w. for buildings", "កៅអី; លក្ខណនាមអគារ"], ["座位", "zuòwèi", "seat", "កន្លែងអង្គុយ"], ["做到", "zuòdào", "to accomplish", "ធ្វើបានសម្រេច"], ["做法", "zuòfǎ", "way of doing", "វិធីធ្វើ"], ["做饭", "zuòfàn", "to cook; to make a meal", "ធ្វើម្ហូប"]]};
-const K=t=>'<span class="km">'+t+'</span>';
-const N={1:'一级词汇 · 500 词'+K('វាក្យសព្ទ HSK កម្រិត 1 · 500 ពាក្យ'),2:'二级词汇 · 772 词'+K('វាក្យសព្ទ HSK កម្រិត 2 · 772 ពាក្យ')};
-let L=1,F='all',Q='',S={1:new Set(),2:new Set()},R=new Set(),ALL=false;
-const key=l=>'hsk_done_'+l;
-function load(){for(const l of [1,2]){try{S[l]=new Set(JSON.parse(localStorage.getItem(key(l))||'[]'))}catch(e){}}}
-function save(){try{localStorage.setItem(key(L),JSON.stringify([...S[L]]))}catch(e){}}
-function stats(){const t=D[L].length,n=S[L].size,p=Math.round(n*100/t);
- document.getElementById('nd').textContent=n;document.getElementById('nt').textContent=t;
- document.getElementById('pc').textContent=p+'%';document.getElementById('pb').style.width=p+'%'}
-function render(){
- const el=document.getElementById('list'),q=Q.trim().toLowerCase(),d=D[L];let h='',any=false;
- for(let g=0;g*20<d.length;g++){
-  let cells='',cnt=0,tot=0;
-  for(let i=g*20;i<Math.min(d.length,g*20+20);i++){
-   tot++;const x=d[i],dn=S[L].has(i);if(dn)cnt++;
-   if(F==='todo'&&dn)continue;if(F==='done'&&!dn)continue;
-   if(q&&!(x[0].includes(q)||x[1].toLowerCase().includes(q)||x[2].toLowerCase().includes(q)||x[3].includes(q)))continue;
-   cells+='<div class="w'+(dn?' done':'')+'" data-i="'+i+'"><div class="bx">'+(dn?'✓':'')+'</div><div class="tx"><div class="l1"><span class="hz">'+x[0]+'</span><span class="py'+((ALL||R.has(L+'-'+i))?'':' hide')+'">'+x[1]+'</span></div><div class="en"><span class="ekm">'+x[3]+'</span>, '+x[2]+'</div></div></div>';
-  }
-  if(!cells)continue;any=true;
-  h+='<section class="grp"><div class="gh"><span>第 '+String(g+1).padStart(2,'0')+' 组'+K('ក្រុមទី '+String(g+1).padStart(2,'0'))+'</span><span><small>'+cnt+' / '+tot+'</small><button data-all="'+g+'">全会'+K('ចេះទាំងអស់')+'</button><button data-none="'+g+'">清空'+K('ទទេរ')+'</button></span></div><div class="grid">'+cells+'</div></section>';
- }
- el.innerHTML=any?h:'<div class="empty">没有符合的词'+K('រកមិនឃើញពាក្យ')+'</div>';stats();
+body {
+  background: #ffffff;
 }
-document.getElementById('list').addEventListener('click',e=>{
- const b=e.target.closest('button');
- if(b){const add=b.dataset.all!==undefined,g=+(add?b.dataset.all:b.dataset.none);
-  for(let i=g*20;i<Math.min(D[L].length,g*20+20);i++){add?S[L].add(i):S[L].delete(i)}save();render();return}
- const w=e.target.closest('.w');if(!w)return;const i=+w.dataset.i;
- if(e.target.closest('.hz')){const k=L+'-'+i;R.has(k)?R.delete(k):R.add(k);w.querySelector('.py').classList.toggle('hide',!(ALL||R.has(k)));return}
- if(!e.target.closest('.bx'))return;
- S[L].has(i)?S[L].delete(i):S[L].add(i);save();
- if(F==='all'&&!Q){w.classList.toggle('done');w.querySelector('.bx').textContent=S[L].has(i)?'✓':'';
-  const g=Math.floor(i/20);let c=0;for(let k=g*20;k<Math.min(D[L].length,g*20+20);k++)if(S[L].has(k))c++;
-  w.closest('.grp').querySelector('small').textContent=c+' / '+Math.min(20,D[L].length-g*20);stats()}else render();
-});
-document.getElementById('pyAll').onclick=e=>{ALL=!ALL;e.currentTarget.classList.toggle('on',ALL);e.currentTarget.innerHTML=ALL?'隐藏全部拼音'+K('លាក់ភីនអ៉ីនទាំងអស់'):'显示全部拼音'+K('បង្ហាញភីនអ៉ីនទាំងអស់');render()};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setL(+b.dataset.l));
-document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(c=>c.classList.toggle('on',c===b));render()});
-document.getElementById('q').oninput=e=>{Q=e.target.value;render()};
-function setL(l,noHash){L=l;document.body.className='l'+l;document.getElementById('ttl').innerHTML=N[l];
- document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',+t.dataset.l===l));
- if(!noHash){try{location.hash='hsk'+l}catch(e){}}render();window.scrollTo(0,0)}
-document.getElementById('rs').onclick=()=>document.getElementById('mk').classList.add('on');
-document.getElementById('no').onclick=()=>document.getElementById('mk').classList.remove('on');
-document.getElementById('yes').onclick=()=>{S[L]=new Set();save();document.getElementById('mk').classList.remove('on');render()};
-function fromHash(){setL(location.hash==='#hsk2'?2:1,true)}
-window.addEventListener('hashchange',fromHash);
-load();fromHash();
-</script></body></html>
+
+/* Apple Editorial Hero */
+.apple-hero {
+  background: #ffffff;
+  padding: 52px 24px 48px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0071e3;
+  margin-bottom: 12px;
+}
+.hero-title {
+  margin: 0 auto;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.07;
+  color: #1d1d1f;
+}
+.hero-sub {
+  margin: 14px auto 0;
+  max-width: 640px;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #6e6e73;
+  letter-spacing: -0.015em;
+}
+.hero-sub .km {
+  font-size: 14px;
+  margin-top: 6px;
+  color: #6e6e73;
+}
+
+/* First-visit Onboarding / Personalized Greeting Card */
+.onboard-wrap {
+  max-width: 580px;
+  margin: 30px auto 0;
+}
+.onboard-box {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  padding: 24px 26px;
+  text-align: left;
+  transition: box-shadow .2s ease;
+}
+.onboard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.onboard-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+.onboard-title .km {
+  font-size: 13px;
+  margin-top: 3px;
+}
+.onboard-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.onboard-input {
+  flex: 1;
+  min-width: 210px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1d1d1f;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.onboard-input:focus {
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18);
+}
+.onboard-av-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6e6e73;
+  margin-top: 14px;
+}
+.onboard-av-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.onboard-note {
+  font-size: 12px;
+  color: #6e6e73;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+.hello-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hello-av {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.hello-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+.stat-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+.stat-badge span { color: #6e6e73; font-weight: 500; margin-left: 4px; }
+
+/* Spec Bar (Metrics) */
+.spec-section {
+  background: #f5f5f7;
+  padding: 28px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.spec-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+.spec-num {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: #1d1d1f;
+  line-height: 1.1;
+}
+.spec-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-top: 4px;
+}
+.spec-sub {
+  font-size: 12px;
+  color: #6e6e73;
+  margin-top: 2px;
+}
+
+/* Modules 2x2 Bento Section */
+.section-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+.sec-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1d1d1f;
+}
+.sec-head p {
+  margin: 8px auto 0;
+  font-size: 17px;
+  color: #6e6e73;
+}
+.sec-head .km {
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.mod-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 24px;
+  padding: 32px 30px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.mod-tile:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.mod-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mod-order {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6e6e73;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.mod-emoji {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.mod-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+  margin-top: 16px;
+}
+.mod-title .km {
+  font-size: 13.5px;
+  margin-top: 3px;
+}
+.mod-desc {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+.mod-foot {
+  margin-top: 22px;
+}
+.mod-prog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 7px;
+}
+.mod-prog {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.mod-prog i {
+  display: block;
+  height: 100%;
+  background: #0071e3;
+  border-radius: 999px;
+  transition: width .35s ease;
+}
+.mod-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0071e3;
+}
+
+/* Highlights Strip */
+.features-section {
+  background: #f5f5f7;
+  padding: 52px 24px 36px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.feat-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.feat-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 20px;
+  padding: 22px 20px;
+}
+.feat-ico {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.feat-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #1d1d1f;
+}
+.feat-desc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+.feat-desc .km {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.footer-band {
+  background: #f5f5f7;
+  padding: 0 24px 36px;
+}
+.footer-band .site-footer {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .spec-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .feat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .apple-hero { padding: 36px 16px 32px; }
+  .onboard-box { padding: 18px; border-radius: 20px; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .mod-tile { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+<div id="topnav"></div>
+
+<section class="apple-hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">《国际中文教育中文水平等级标准》 GF 0025—2021 · HSK 1–9</div>
+    <h1 class="hero-title">HSK 1–9 中文学习平台</h1>
+    <p class="hero-sub">
+      系统化语音练习、汉字田字格笔顺、全级别双语词汇与官方标准语法课程，一次到位。
+      <span class="km">កម្មវិធីរៀនភាសាចិន HSK កម្រិត ១–៩ ពេញលេញ៖ សូរសព្ទ អក្សរចិន វាក្យសព្ទ និងវេយ្យាករណ៍ ជាមួយការបកប្រែជាភាសាខ្មែរ និងអង់គ្លេស</span>
+    </p>
+
+    <div class="onboard-wrap">
+      <div class="onboard-box" id="onboardBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="spec-section">
+  <div class="spec-grid">
+    <div>
+      <div class="spec-num">11,092</div>
+      <div class="spec-lbl">分级词汇 · វាក្យសព្ទ</div>
+      <div class="spec-sub">100% ខ្មែរ + English 双语释义</div>
+    </div>
+    <div>
+      <div class="spec-num">3,000</div>
+      <div class="spec-lbl">标准汉字 · អក្សរចិន</div>
+      <div class="spec-sub">田字格笔顺动画 + 部首与组词</div>
+    </div>
+    <div>
+      <div class="spec-num">572</div>
+      <div class="spec-lbl">官方语法点 · វេយ្យាករណ៍</div>
+      <div class="spec-sub">100% 对应 HSK 1–9 课程大纲</div>
+    </div>
+    <div>
+      <div class="spec-num">1,110</div>
+      <div class="spec-lbl">标准音节 · ព្យាង្គសំឡេង</div>
+      <div class="spec-sub">112 语音训练与声调评测</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrap">
+  <div class="sec-head">
+    <h2>四大核心模块 · 循序渐进</h2>
+    <p>从声调拼读到高级语法，每一步都有互动练习与实时进度追踪<span class="km">ម៉ូឌុលសិក្សាទាំង ៤ តាមលំដាប់៖ សូរសព្ទ → អក្សរចិន → វាក្យសព្ទ → វេយ្យាករណ៍</span></p>
+  </div>
+
+  <div class="modules-grid" id="modulesGrid"></div>
+</section>
+
+<section class="features-section">
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-ico">🇰🇭</div>
+      <div class="feat-title">全程柬英双语注释</div>
+      <div class="feat-desc">覆盖 HSK 1–9 全部词汇、汉字与语法解释，母语理解零障碍。<span class="km">មានការបកប្រែជាភាសាខ្មែរ និងអង់គ្លេស គ្រប់កម្រិត HSK 1–9</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-ico">✍️</div>
+      <div class="feat-title">田字格互动书写</div>
+      <div class="feat-desc">真实中文发音与笔顺分解演示，随点随听、边看边练。<span class="km">រៀនសរសេរតាមលំដាប់ដៃត្រឹមត្រូវ ជាមួយសំឡេងពិតៗ</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-ico">📝</div>
+      <div class="feat-title">HSKMock 实战模拟</div>
+      <div class="feat-desc">听力与阅读计时测试，即时批改并给出详尽解析。<span class="km">តេស្តសាកល្បងដូច HSKMock ពិតប្រាកដ មានម៉ោងកំណត់</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-ico">💾</div>
+      <div class="feat-title">本地隐私进度同步</div>
+      <div class="feat-desc">无需注册账号，学习记录安全保存于浏览器，随时随地继续。<span class="km">រក្សាទុកវឌ្ឍនភាពក្នុងកម្មវិធីរុករកដោយស្វ័យប្រវត្តិ និងមានសុវត្ថិភាព</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-band">
+  <div id="footer"></div>
+</div>
+
+<script src="assets/shared.js"></script>
+<script>
+(() => {
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function renderOnboarding() {
+    const prof = HSK_UI.getUserProfile();
+    const gp = HSK_UI.getGlobalProgress();
+    const totalAll = 11092 + 3000 + 112 + 572;
+    const doneAll = (gp.vocab || 0) + (gp.chars || 0) + (gp.phonetic || 0) + (gp.grammar || 0);
+    const overallPct = Math.round(doneAll * 100 / totalAll);
+    const streakInfo = HSK_UI.recordStudyToday();
+    const streak = typeof streakInfo === 'number' ? streakInfo : (streakInfo && streakInfo.days) || 1;
+    const box = document.getElementById('onboardBox');
+
+    if (!prof.name) {
+      let chosenAv = prof.avatar || HSK_UI.AVATARS[0];
+      box.innerHTML =
+        '<div class="onboard-head">' +
+          '<div class="onboard-title">欢迎开启学习之旅 · សូមស្វាគមន៍<span class="km">首次访问请输入你的名字，系统会在本地为你记录学习进度</span></div>' +
+        '</div>' +
+        '<form id="onboardForm">' +
+          '<div class="onboard-row">' +
+            '<input id="heroNameInput" class="onboard-input" type="text" maxlength="32" placeholder="输入你的名字 / បញ្ចូលឈ្មោះរបស់អ្នក (e.g. Len)" required>' +
+            '<button type="submit" class="btn-primary">开始学习 →</button>' +
+          '</div>' +
+          '<div class="onboard-av-label">选择你的专属头像 · ជ្រើសរើសរូបតំណាង</div>' +
+          '<div class="onboard-av-row" id="heroAvGrid">' +
+            HSK_UI.AVATARS.map(av => '<button type="button" class="av-btn' + (av === chosenAv ? ' on' : '') + '" data-av="' + av + '">' + av + '</button>').join('') +
+          '</div>' +
+          '<div class="onboard-note">🔒 个人名称与学习进度仅保存在当前浏览器，离线也可安心使用。 · ទិន្នន័យរក្សាទុកតែក្នុងឧបករណ៍អ្នកប៉ុណ្ណោះ។</div>' +
+        '</form>';
+
+      box.querySelectorAll('.av-btn').forEach(btn => {
+        btn.onclick = () => {
+          chosenAv = btn.dataset.av;
+          box.querySelectorAll('.av-btn').forEach(b => b.classList.toggle('on', b === btn));
+        };
+      });
+
+      document.getElementById('onboardForm').onsubmit = (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('heroNameInput').value.trim() || 'Learner';
+        HSK_UI.saveUserProfile(nameVal, chosenAv);
+        HSK_UI.renderNav('home');
+        renderOnboarding();
+      };
+    } else {
+      box.innerHTML =
+        '<div class="onboard-head">' +
+          '<div class="hello-row">' +
+            '<div class="hello-av">' + escHtml(prof.avatar) + '</div>' +
+            '<div class="onboard-title">Hello ' + escHtml(prof.name) + ' 👋<span class="km">欢迎回来！继续完成今天的 HSK 1–9 学习目标 · សូមស្វាគមន៍ការត្រឡប់មកវិញ</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hello-stats">' +
+          '<div class="stat-badge">总进度 <span>' + overallPct + '% (' + doneAll.toLocaleString() + ' / ' + totalAll.toLocaleString() + ')</span></div>' +
+          '<div class="stat-badge">🔥 <span>' + streak + ' 天连续学习</span></div>' +
+        '</div>' +
+        '<div class="onboard-row">' +
+          '<a href="phonetic.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">继续学习 ›</a>' +
+          '<button type="button" class="btn-ghost" id="editHeroProf">修改资料 · កែប្រែឈ្មោះ</button>' +
+        '</div>';
+
+      document.getElementById('editHeroProf').onclick = () => HSK_UI.openProfileModal(false);
+    }
+  }
+
+  function renderModules() {
+    const gp = HSK_UI.getGlobalProgress();
+    const mods = [
+      {
+        order: '01 · Phonetic',
+        href: 'phonetic.html',
+        icon: '🔊',
+        title: '语音练习',
+        km: 'លំហាត់សូរសព្ទ',
+        desc: '系统掌握声母、韵母、四声声调与变调规则，结合互动听音辨析训练。',
+        stat: gp.phonetic + ' / 112 题已掌握',
+        pct: Math.round(gp.phonetic * 100 / 112)
+      },
+      {
+        order: '02 · Characters',
+        href: 'characters.html',
+        icon: '✍️',
+        title: '汉字学习',
+        km: 'អក្សរចិន និងលំដាប់ដៃ',
+        desc: '田字格标准笔顺动画，部首拆解、发音朗读及双语常见组词。',
+        stat: gp.chars + ' / 3,000 字已掌握',
+        pct: Math.round(gp.chars * 100 / 3000)
+      },
+      {
+        order: '03 · Vocabulary',
+        href: 'vocab.html',
+        icon: '📖',
+        title: '词汇表 & HSKMock',
+        km: 'វាក្យសព្ទ និងតេស្តសាកល្បង',
+        desc: '覆盖 HSK 1–9 全部 11,092 词汇的柬英双语词库，配套计时模拟考题。',
+        stat: gp.vocab + ' / 11,092 词已掌握',
+        pct: Math.round(gp.vocab * 100 / 11092)
+      },
+      {
+        order: '04 · Grammar',
+        href: 'grammar.html',
+        icon: '📘',
+        title: '语法课程',
+        km: 'វេយ្យាករណ៍ HSK 1–9',
+        desc: '严格依据 GF 0025—2021 官方标准编写 572 项语法精讲与专项练习。',
+        stat: gp.grammar + ' / 572 项已学会',
+        pct: Math.round(gp.grammar * 100 / 572)
+      }
+    ];
+
+    document.getElementById('modulesGrid').innerHTML = mods.map(m =>
+      '<a class="mod-tile" href="' + m.href + '">' +
+        '<div>' +
+          '<div class="mod-top">' +
+            '<span class="mod-order">' + m.order + '</span>' +
+            '<span class="mod-emoji">' + m.icon + '</span>' +
+          '</div>' +
+          '<div class="mod-title">' + m.title + '<span class="km">' + m.km + '</span></div>' +
+          '<div class="mod-desc">' + m.desc + '</div>' +
+        '</div>' +
+        '<div class="mod-foot">' +
+          '<div class="mod-prog-row"><span>学习进度</span><span>' + m.stat + ' (' + m.pct + '%)</span></div>' +
+          '<div class="mod-prog"><i style="width:' + Math.min(100, m.pct) + '%"></i></div>' +
+          '<span class="mod-link">进入模块 ›</span>' +
+        '</div>' +
+      '</a>'
+    ).join('');
+  }
+
+  HSK_UI.renderNav('home');
+  HSK_UI.renderFooter();
+  window.onProfileUpdated = renderOnboarding;
+  renderOnboarding();
+  renderModules();
+})();
+</script>
+</body>
+</html>

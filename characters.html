@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSK 汉字学习与笔顺练习（一级至九级 · 3000 字）</title>
+<link rel="stylesheet" href="assets/shared.css">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<style>
+.grp{margin-top:16px;background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);content-visibility:auto;contain-intrinsic-size:auto 320px}
+.gh{display:flex;align-items:center;justify-content:space-between;background:var(--soft);color:var(--ink);padding:12px 16px;font-weight:700;font-size:15.5px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.gh small{font-weight:600;font-size:13px;color:var(--ac)}
+.gh button{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.12);border-radius:980px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-left:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:10px;padding:12px;background:#f5f5f7}
+.citem{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:15px;background:#fff;border:1px solid rgba(0,0,0,.07);cursor:pointer;user-select:none;transition:transform .12s,box-shadow .15s,border-color .15s}
+.citem:hover{border-color:rgba(0,0,0,.16);box-shadow:0 4px 12px rgba(0,0,0,.06);transform:translateY(-1px)}
+.citem.done{background:var(--soft);border-color:transparent}
+.citem .bx{flex:none;width:24px;height:24px;border:2px solid var(--ac);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.citem.done .bx{background:var(--ac2);border-color:var(--ac2)}
+.cch{font-size:34px;font-weight:700;line-height:1.1;color:var(--ink)}
+.citem.done .cch{color:#6e6e73}
+.cmeta{min-width:0}
+.cpy{font-size:14px;font-weight:600;color:var(--ac)}
+.csub{font-size:11.5px;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:105px}
+
+/* Hanziwu-style Studio Modal */
+.studio-body{padding:20px 22px 24px}
+.studio-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:12px;margin-bottom:16px}
+.studio-main{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+@media(max-width:600px){.studio-main{grid-template-columns:1fr}}
+.tzg-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tzg{position:relative;width:200px;height:200px;border:2px solid #d70015;border-radius:16px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 12px rgba(215,0,21,.05)}
+.tzg::before{content:'';position:absolute;inset:0;background:
+  linear-gradient(to right,transparent 49.5%,rgba(215,0,21,.22) 49.5%,rgba(215,0,21,.22) 50.5%,transparent 50.5%),
+  linear-gradient(to bottom,transparent 49.5%,rgba(215,0,21,.22) 49.5%,rgba(215,0,21,.22) 50.5%,transparent 50.5%),
+  linear-gradient(45deg,transparent 49.6%,rgba(215,0,21,.12) 49.6%,rgba(215,0,21,.12) 50.4%,transparent 50.4%),
+  linear-gradient(-45deg,transparent 49.6%,rgba(215,0,21,.12) 49.6%,rgba(215,0,21,.12) 50.4%,transparent 50.4%);
+  pointer-events:none}
+.tzg-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:200px}
+.tzg-btns button{padding:7px 6px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;font-size:12px;font-weight:600;cursor:pointer;color:#1d1d1f}
+.tzg-btns button:hover,.tzg-btns button.on{background:#0071e3;border-color:#0071e3;color:#fff}
+.cinfo-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cinfo-char{font-size:44px;font-weight:700;line-height:1}
+.cinfo-py{font-size:22px;font-weight:700;color:var(--ac)}
+.cbadges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cbadge{padding:5px 11px;border-radius:980px;background:#f5f5f7;color:#1d1d1f;border:1px solid rgba(0,0,0,.07);font-size:12.5px;font-weight:600}
+.cmean{font-size:15px;line-height:1.55;color:#1d1d1f;margin-bottom:10px}
+.cwords{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cw-pill{padding:7px 11px;border-radius:12px;background:#f5f5f7;border:1px solid rgba(0,0,0,.07);cursor:pointer;font-size:13.5px}
+.cw-pill:hover{border-color:#0071e3;background:#fff}
+.cw-pill b{font-size:16px;margin-right:4px}
+.steps-strip{margin-top:16px;padding-top:12px;border-top:1px solid rgba(0,0,0,.08)}
+.steps-row{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.step-box{flex:none;width:44px;height:44px;border:1px solid rgba(0,0,0,.1);border-radius:10px;background:#f5f5f7;position:relative;display:flex;align-items:center;justify-content:center}
+.step-num{position:absolute;top:1px;left:4px;font-size:9px;color:#6e6e73;font-weight:700}
+.quiz-tzg{margin:12px auto}
+.empty{padding:44px;text-align:center;color:var(--muted);background:#fff;border-radius:20px;border:1px solid var(--border);margin-top:12px}
+</style>
+</head>
+<body class="l1">
+<div class="wrap">
+<nav id="topnav"></nav>
+<div class="hero-head"><h1 id="ttl">汉字学习与笔顺 · 一级<span class="km">ការរៀនអក្សរចិន និងលំដាប់គំនូស HSK កម្រិត 1</span></h1></div>
+<div class="bento-grid" id="bentoStrip"></div>
+<div class="tabs" id="tabs"></div>
+
+<div class="modes">
+  <button class="mode-btn on" data-m="grid">✍️ 汉字库 (点击看笔顺)<span class="km">បញ្ជីអក្សរចិន (ចុចដើម្បីមើលគំនូស)</span></button>
+  <button class="mode-btn" data-m="quiz">🎯 认写测验<span class="km">តេស្តអាន និងសរសេរ</span></button>
+</div>
+
+<div class="bar" id="gridBar">
+  <div class="prog"><i id="pb"></i></div>
+  <div class="stat">
+    <span>已掌握 <b id="nd">0</b> / <span id="nt">300</span> 字<span class="km">ចេះហើយ</span></span>
+    <span id="pc">0%</span>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜索 / ស្វែងរក：汉字 · 拼音 · 部首 · English · ខ្មែរ">
+    <button class="chip on" data-f="all">全部<span class="km">ទាំងអស់</span></button>
+    <button class="chip" data-f="todo">未掌握<span class="km">មិនទាន់ចេះ</span></button>
+    <button class="chip" data-f="done">已掌握<span class="km">ចេះហើយ</span></button>
+  </div>
+</div>
+
+<main id="main"></main>
+</div>
+
+<!-- Hanziwu-style Character Studio Modal -->
+<dialog id="studio" class="studio-dlg" aria-labelledby="stTitle" closedby="any">
+  <div class="studio-body" id="studioBody"></div>
+</dialog>
+
+<script src="assets/shared.js"></script>
+<script src="data/characters-data.js"></script>
+<script>
+(function(){
+  let L = 1, MODE = 'grid', F = 'all', Q = '', writer = null, quizWriter = null;
+  const doneMap = {};
+  for (const lv of HSK_UI.LEVELS) {
+    try { doneMap[lv.id] = new Set(JSON.parse(localStorage.getItem('hsk_char_done_' + lv.id) || '[]')); }
+    catch (e) { doneMap[lv.id] = new Set(); }
+  }
+  function saveDone() {
+    try { localStorage.setItem('hsk_char_done_' + L, JSON.stringify([...doneMap[L]])); } catch (e) {}
+  }
+
+  function renderTabs() {
+    document.getElementById('tabs').innerHTML = HSK_UI.LEVELS.map(lv => {
+      const cnt = (CHAR_DATA[lv.id] || []).length;
+      const cls = 'tab t' + lv.id + (lv.id === L ? ' on' : '');
+      return '<button class="' + cls + '" data-l="' + lv.id + '">' + lv.zh + ' · ' + cnt + ' 字' + HSK_UI.km(lv.km) + '</button>';
+    }).join('');
+    document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => setLevel(+b.dataset.l));
+  }
+
+  function updateStats() {
+    const arr = CHAR_DATA[L] || [];
+    const total = arr.length;
+    const n = doneMap[L].size;
+    const p = total ? Math.round(n * 100 / total) : 0;
+    document.getElementById('nd').textContent = n;
+    document.getElementById('nt').textContent = total;
+    document.getElementById('pc').textContent = p + '%';
+    document.getElementById('pb').style.width = p + '%';
+    const bs = document.getElementById('bentoStrip');
+    if (bs && window.HSK_UI) {
+      const gp = HSK_UI.getGlobalProgress();
+      bs.innerHTML =
+        '<div class="bento-card bento-mint"><div><div class="bento-lbl">本级汉字掌握 · វឌ្ឍនភាព</div><div class="bento-val">' + n + ' / ' + total + '</div><div class="bento-sub ekm">ចេះហើយ ' + p + '%</div></div>' + HSK_UI.renderBentoRing(p, '#1e9b62') + '</div>' +
+        '<div class="bento-card bento-peach"><div><div class="bento-lbl">全库汉字 · អក្សរសរុប</div><div class="bento-val">' + gp.chars + ' / 3,000</div><div class="bento-sub">Hanziwu 笔顺 + 描红工坊</div></div><span style="font-size:30px">✍️</span></div>' +
+        '<div class="bento-card bento-sky"><div><div class="bento-lbl">认写测验 · តេស្តសរសេរ</div><div class="bento-val" style="font-size:17px">' + (MODE === 'quiz' ? '测验进行中' : '听音 · 默写挑战') + '</div><div class="bento-sub ekm">តេស្តអាន និងសរសេរ</div></div><button type="button" class="bento-cta" id="bentoCharQuiz">' + (MODE === 'quiz' ? '返回字库' : '开始测验 →') + '</button></div>';
+      const cq = document.getElementById('bentoCharQuiz');
+      if (cq) cq.onclick = () => setMode(MODE === 'quiz' ? 'grid' : 'quiz');
+    }
+  }
+
+  function renderGrid() {
+    updateStats();
+    const d = CHAR_DATA[L] || [];
+    const q = Q.trim().toLowerCase();
+    let h = '', any = false;
+    for (let g = 0; g * 20 < d.length; g++) {
+      let cells = '', cnt = 0, tot = 0;
+      for (let i = g * 20; i < Math.min(d.length, g * 20 + 20); i++) {
+        tot++;
+        const x = d[i]; // [ch, py, en, km, rad, strokes, words]
+        const dn = doneMap[L].has(i);
+        if (dn) cnt++;
+        if (F === 'todo' && dn) continue;
+        if (F === 'done' && !dn) continue;
+        if (q && !(x[0].includes(q) || x[1].toLowerCase().includes(q) || x[2].toLowerCase().includes(q) || x[3].includes(q) || x[4].includes(q))) continue;
+        cells +=
+          '<div class="citem' + (dn ? ' done' : '') + '" data-i="' + i + '">' +
+            '<div class="bx" title="标记已会">' + (dn ? '✓' : '') + '</div>' +
+            '<div class="cch">' + x[0] + '</div>' +
+            '<div class="cmeta">' +
+              '<div class="cpy">' + x[1] + '</div>' +
+              '<div class="csub ekm">' + (x[3] || x[2]) + '</div>' +
+              '<div class="csub">' + x[4] + '部 · ' + x[5] + '画</div>' +
+            '</div>' +
+          '</div>';
+      }
+      if (!cells) continue;
+      any = true;
+      h +=
+        '<section class="grp">' +
+          '<div class="gh"><span>第 ' + String(g + 1).padStart(2, '0') + ' 组' + HSK_UI.km('ក្រុមទី ' + String(g + 1).padStart(2, '0')) + '</span>' +
+          '<span><small>' + cnt + ' / ' + tot + '</small><button data-all="' + g + '">全会</button><button data-none="' + g + '">清空</button></span></div>' +
+          '<div class="cgrid">' + cells + '</div>' +
+        '</section>';
+    }
+    document.getElementById('main').innerHTML = any ? h : '<div class="empty">没有符合的汉字' + HSK_UI.km('រកមិនឃើញអក្សរ') + '</div>';
+  }
+
+  // Step-by-step progressive stroke SVGs (Hanziwu-style)
+  function renderStepFrames(ch, container) {
+    if (!window.HanziWriter) {
+      container.innerHTML = '<div style="font-size:12px;color:#888">离线模式下暂不显示分步笔顺图</div>';
+      return;
+    }
+    container.innerHTML = '<div style="font-size:12px;color:#888">加载笔顺中...</div>';
+    HanziWriter.loadCharacterData(ch).then(charData => {
+      if (!charData || !charData.strokes) {
+        container.innerHTML = '';
+        return;
+      }
+      const strokes = charData.strokes;
+      container.innerHTML = '';
+      for (let i = 0; i < strokes.length; i++) {
+        const box = document.createElement('div');
+        box.className = 'step-box';
+        const num = document.createElement('span');
+        num.className = 'step-num';
+        num.textContent = String(i + 1);
+        box.appendChild(num);
+
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 1024 1024');
+        svg.style.width = '36px';
+        svg.style.height = '36px';
+        const grp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        grp.setAttribute('transform', 'scale(1, -1) translate(0, -900)');
+        for (let j = 0; j <= i; j++) {
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', strokes[j]);
+          path.setAttribute('fill', j === i ? '#0071e3' : '#1d1d1f');
+          grp.appendChild(path);
+        }
+        svg.appendChild(grp);
+        box.appendChild(svg);
+        container.appendChild(box);
+      }
+    }).catch(() => {
+      container.innerHTML = '<div style="font-size:12px;color:#888">暂无分步笔顺数据</div>';
+    });
+  }
+
+  function openStudio(idx) {
+    const x = (CHAR_DATA[L] || [])[idx];
+    if (!x) return;
+    const [ch, py, en, km, rad, strokes, words] = x;
+    const dlg = document.getElementById('studio');
+    const body = document.getElementById('studioBody');
+    const wordsHtml = (words && words.length)
+      ? words.map(w => '<button type="button" class="cw-pill" data-say="' + w[0] + '"><b>' + w[0] + '</b><span>' + w[1] + '</span> · <span class="ekm">' + w[2] + '</span></button>').join('')
+      : '<span style="font-size:13px;color:#888">暂无常用组词</span>';
+
+    body.innerHTML =
+      '<div class="studio-top">' +
+        '<h2 id="stTitle" style="margin:0;font-size:18px;color:var(--ac)">汉字工坊 · ' + ch + ' <span class="ekm" style="font-size:14px;color:#666">រៀនសរសេរអក្សរចិន</span></h2>' +
+        '<form method="dialog"><button type="submit" class="btn-ghost" autofocus>✕ 关闭</button></form>' +
+      '</div>' +
+      '<div class="studio-main">' +
+        '<div class="tzg-wrap">' +
+          '<div class="tzg" id="tzgCanvas"></div>' +
+          '<div class="tzg-btns">' +
+            '<button type="button" id="btnAnim" class="on">▶ 笔顺动画</button>' +
+            '<button type="button" id="btnSlow">🐢 慢速笔顺</button>' +
+            '<button type="button" id="btnTrace">✍️ 描红练习</button>' +
+            '<button type="button" id="btnBlind">📝 默写测验</button>' +
+          '</div>' +
+          '<div id="quizMsg" style="font-size:12.5px;font-weight:700;color:var(--ac);min-height:18px;text-align:center"></div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="cinfo-hd">' +
+            '<span class="cinfo-char">' + ch + '</span>' +
+            '<span class="cinfo-py">' + py + '</span>' +
+            '<button type="button" class="spk" id="stSpeak">🔊 发音</button>' +
+          '</div>' +
+          '<div class="cbadges">' +
+            '<span class="cbadge">部首：' + rad + '</span>' +
+            '<span class="cbadge">笔画：' + strokes + ' 画</span>' +
+          '</div>' +
+          '<div class="cmean">' +
+            '<div class="ekm" style="font-size:16px;font-weight:700;color:#222">' + km + '</div>' +
+            '<div style="color:#666;font-size:14px">' + en + '</div>' +
+          '</div>' +
+          '<div><strong style="font-size:13px;color:#666">常用组词 / ពាក្យផ្សំ：</strong><div class="cwords">' + wordsHtml + '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="steps-strip">' +
+        '<strong style="font-size:13px;color:#666">分步笔顺 / លំដាប់គំនូសតាមជំហាន：</strong>' +
+        '<div class="steps-row" id="stepsRow"></div>' +
+      '</div>';
+
+    if (!dlg.open) dlg.showModal();
+    document.getElementById('stSpeak').onclick = () => HSK_UI.speakZh(ch, 0.8);
+    body.querySelectorAll('.cw-pill').forEach(b => b.onclick = () => HSK_UI.speakZh(b.dataset.say, 0.85));
+
+    const canvas = document.getElementById('tzgCanvas');
+    if (window.HanziWriter) {
+      writer = HanziWriter.create(canvas, ch, {
+        width: 196, height: 196, padding: 12,
+        showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 240,
+        strokeColor: '#1d1d1f', radicalColor: '#0071e3', outlineColor: '#e5e5ea',
+        drawingColor: '#0071e3', drawingWidth: 16, showHintAfterMisses: 2,
+      });
+      writer.animateCharacter();
+    } else {
+      canvas.innerHTML = '<span style="font-size:96px;font-weight:900;color:#222">' + ch + '</span>';
+    }
+
+    renderStepFrames(ch, document.getElementById('stepsRow'));
+
+    const setBtn = (id) => {
+      ['btnAnim', 'btnSlow', 'btnTrace', 'btnBlind'].forEach(k => document.getElementById(k).classList.toggle('on', k === id));
+    };
+    document.getElementById('btnAnim').onclick = () => {
+      setBtn('btnAnim');
+      document.getElementById('quizMsg').textContent = '';
+      if (writer) { writer.cancelQuiz(); writer.showOutline(); writer.showCharacter(); writer.animateCharacter({ strokeAnimationSpeed: 1 }); }
+    };
+    document.getElementById('btnSlow').onclick = () => {
+      setBtn('btnSlow');
+      document.getElementById('quizMsg').textContent = '';
+      if (writer) { writer.cancelQuiz(); writer.showOutline(); writer.showCharacter(); writer.animateCharacter({ strokeAnimationSpeed: 0.45 }); }
+    };
+    document.getElementById('btnTrace').onclick = () => {
+      setBtn('btnTrace');
+      if (!writer) return;
+      document.getElementById('quizMsg').textContent = '请在米字格上按笔顺描红';
+      writer.showOutline();
+      writer.quiz({
+        showHintAfterMisses: 2,
+        onComplete: () => {
+          HSK_UI.playTone(true);
+          document.getElementById('quizMsg').textContent = '✓ 太棒了！描红完成！';
+        },
+      });
+    };
+    document.getElementById('btnBlind').onclick = () => {
+      setBtn('btnBlind');
+      if (!writer) return;
+      document.getElementById('quizMsg').textContent = '盲写模式：请写出该汉字';
+      writer.hideOutline();
+      writer.quiz({
+        showHintAfterMisses: 3,
+        onComplete: () => {
+          HSK_UI.playTone(true);
+          document.getElementById('quizMsg').textContent = '✓ 默写正确！ល្អណាស់!';
+        },
+      });
+    };
+  }
+
+  // Fallback light-dismiss for Safari
+  const studioDlg = document.getElementById('studio');
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let outsideDown = false;
+    const outside = e => {
+      const r = studioDlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    studioDlg.addEventListener('pointerdown', e => { outsideDown = outside(e); });
+    studioDlg.addEventListener('pointerup', e => { if (outsideDown && outside(e)) studioDlg.close(); outsideDown = false; });
+  }
+
+  // Character Quiz Mode (MCQ + Random Writing Challenge)
+  let quizTarget = null, quizModeType = 'read', quizScore = 0, quizTotal = 0;
+  function renderCharQuiz() {
+    const arr = CHAR_DATA[L] || [];
+    if (arr.length < 4) return;
+    const idx = Math.floor(Math.random() * arr.length);
+    quizTarget = arr[idx]; // [ch, py, en, km, rad, strokes, words]
+    const [ch, py, en, km, rad, strokes] = quizTarget;
+    const main = document.getElementById('main');
+
+    if (quizModeType === 'write') {
+      main.innerHTML =
+        '<div class="card" style="max-width:620px;margin:10px auto;text-align:center">' +
+          '<div style="display:flex;justify-content:center;gap:8px;margin-bottom:12px">' +
+            '<button class="chip" id="qmRead">认字选音义 / តេស្តអាន</button>' +
+            '<button class="chip on" id="qmWrite">看拼音默写 / តេស្តសរសេរ</button>' +
+          '</div>' +
+          '<div style="font-size:14px;color:#777">根据拼音与释义，在田字格写出对应汉字</div>' +
+          '<div style="font-size:30px;font-weight:900;color:var(--ac);margin-top:6px">' + py + '</div>' +
+          '<div class="ekm" style="font-size:16px;font-weight:700;margin-top:2px">' + km + '</div>' +
+          '<div style="font-size:13.5px;color:#666">' + en + ' (' + rad + '部 · ' + strokes + '画)</div>' +
+          '<div style="margin:8px 0"><button class="spk" id="qSpeak">🔊 听读音</button></div>' +
+          '<div class="tzg quiz-tzg" id="quizCanvas"></div>' +
+          '<div id="qWriteFb" style="font-weight:700;min-height:22px;color:var(--ac)"></div>' +
+          '<div style="margin-top:12px;display:flex;justify-content:center;gap:10px">' +
+            '<button class="btn-ghost" id="qHint">提示一笔</button>' +
+            '<button class="btn-primary" id="qNext">换一题 →</button>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('qmRead').onclick = () => { quizModeType = 'read'; renderCharQuiz(); };
+      document.getElementById('qSpeak').onclick = () => HSK_UI.speakZh(ch, 0.8);
+      document.getElementById('qNext').onclick = renderCharQuiz;
+      const qc = document.getElementById('quizCanvas');
+      if (window.HanziWriter) {
+        quizWriter = HanziWriter.create(qc, ch, {
+          width: 196, height: 196, padding: 12,
+          showOutline: false, strokeColor: '#1d1d1f', radicalColor: '#0071e3',
+          drawingColor: '#0071e3', drawingWidth: 16, showHintAfterMisses: 2,
+        });
+        quizWriter.quiz({
+          onComplete: () => {
+            HSK_UI.playTone(true);
+            document.getElementById('qWriteFb').textContent = '✓ 默写正确：' + ch + ' (' + py + ')';
+          },
+        });
+        document.getElementById('qHint').onclick = () => { if (quizWriter) quizWriter.showOutline(); };
+      } else {
+        qc.innerHTML = '<div style="padding:16px;font-size:13px;color:#888">笔顺组件未加载（请检查网络），答案：<b>' + ch + '</b></div>';
+      }
+      return;
+    }
+
+    // Read MCQ
+    const opts = [quizTarget];
+    while (opts.length < 4) {
+      const cand = arr[Math.floor(Math.random() * arr.length)];
+      if (!opts.some(o => o[1] === cand[1])) opts.push(cand);
+    }
+    opts.sort(() => Math.random() - 0.5);
+    const ansIdx = opts.findIndex(o => o[0] === ch);
+    let picked = false;
+
+    main.innerHTML =
+      '<div class="card" style="max-width:660px;margin:10px auto">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<div style="display:flex;gap:8px">' +
+            '<button class="chip on" id="qmRead">认字选音义 / តេស្តអាន</button>' +
+            '<button class="chip" id="qmWrite">看拼音默写 / តេស្តសរសេរ</button>' +
+          '</div>' +
+          '<span style="font-size:13px;font-weight:700;color:var(--ac)">得分：' + quizScore + ' / ' + quizTotal + '</span>' +
+        '</div>' +
+        '<div style="text-align:center;margin:18px 0">' +
+          '<div style="font-size:74px;font-weight:900;line-height:1.1">' + ch + '</div>' +
+          '<button class="spk" id="qSpeak" style="margin-top:8px">🔊 听发音</button>' +
+        '</div>' +
+        '<div class="opts" id="cOpts">' +
+          opts.map((o, i) => '<button class="opt" data-o="' + i + '"><b>' + o[1] + '</b><div class="ekm" style="font-size:13px;color:#555;margin-top:2px">' + (o[3] || o[2]) + '</div></button>').join('') +
+        '</div>' +
+        '<div id="cFb"></div>' +
+        '<div style="text-align:right;margin-top:14px"><button class="btn-primary" id="qNext">下一题 →</button></div>' +
+      '</div>';
+
+    document.getElementById('qmWrite').onclick = () => { quizModeType = 'write'; renderCharQuiz(); };
+    document.getElementById('qSpeak').onclick = () => HSK_UI.speakZh(ch, 0.8);
+    document.getElementById('qNext').onclick = renderCharQuiz;
+    document.querySelectorAll('#cOpts .opt').forEach(b => {
+      b.onclick = () => {
+        if (picked) return;
+        picked = true;
+        quizTotal++;
+        const chosen = +b.dataset.o;
+        const ok = chosen === ansIdx;
+        if (ok) quizScore++;
+        HSK_UI.playTone(ok);
+        document.querySelectorAll('#cOpts .opt').forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === ansIdx) btn.classList.add('ok');
+          else if (i === chosen && !ok) btn.classList.add('no');
+        });
+        document.getElementById('cFb').innerHTML =
+          '<div class="fb ' + (ok ? 'ok' : 'no') + '">' +
+            '<strong>' + (ok ? '✓ 正确！' : '✗ 正确答案：' + py) + '</strong> · ' +
+            '<span class="ekm">' + km + '</span> (' + en + ') · ' + rad + '部 · ' + strokes + '画' +
+          '</div>';
+      };
+    });
+  }
+
+  document.getElementById('main').addEventListener('click', e => {
+    if (MODE !== 'grid') return;
+    const b = e.target.closest('button');
+    if (b && (b.dataset.all !== undefined || b.dataset.none !== undefined)) {
+      const add = b.dataset.all !== undefined;
+      const g = +(add ? b.dataset.all : b.dataset.none);
+      const d = CHAR_DATA[L] || [];
+      for (let i = g * 20; i < Math.min(d.length, g * 20 + 20); i++) {
+        add ? doneMap[L].add(i) : doneMap[L].delete(i);
+      }
+      saveDone();
+      renderGrid();
+      return;
+    }
+    const item = e.target.closest('.citem');
+    if (!item) return;
+    const idx = +item.dataset.i;
+    if (e.target.closest('.bx')) {
+      doneMap[L].has(idx) ? doneMap[L].delete(idx) : doneMap[L].add(idx);
+      saveDone();
+      renderGrid();
+      return;
+    }
+    openStudio(idx);
+  });
+
+  function setMode(m) {
+    MODE = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    document.getElementById('gridBar').style.display = m === 'grid' ? '' : 'none';
+    if (m === 'grid') renderGrid();
+    else renderCharQuiz();
+  }
+
+  function setLevel(l, noHash) {
+    L = l;
+    document.body.className = 'l' + l;
+    const lv = HSK_UI.LEVELS.find(x => x.id === l);
+    document.getElementById('ttl').innerHTML = '汉字学习与笔顺 · ' + lv.short + HSK_UI.km('ការរៀនអក្សរចិន HSK ' + lv.km);
+    renderTabs();
+    if (!noHash) { try { location.hash = 'hsk' + l; } catch (e) {} }
+    if (MODE === 'grid') renderGrid();
+    else renderCharQuiz();
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  document.querySelectorAll('#gridBar .chip[data-f]').forEach(b => b.onclick = () => {
+    F = b.dataset.f;
+    document.querySelectorAll('#gridBar .chip[data-f]').forEach(c => c.classList.toggle('on', c === b));
+    renderGrid();
+  });
+  document.getElementById('q').oninput = e => { Q = e.target.value; renderGrid(); };
+
+  function fromHash() {
+    const m = /^#hsk([1-7])/.exec(location.hash);
+    setLevel(m ? +m[1] : 1, true);
+  }
+  window.addEventListener('hashchange', fromHash);
+  HSK_UI.renderNav('characters');
+  fromHash();
+})();
+</script>
+</body>
+</html>

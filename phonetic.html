@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSK 语音学习与练习（一级至九级）</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.lcard{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.lcard-h{background:var(--soft);color:var(--ink);padding:13px 16px;font-weight:700;font-size:16.5px;border-bottom:1px solid var(--border)}
+.lcard-h .km{font-size:12.5px;color:#6e6e73}
+.lcard-b{padding:15px 16px}
+.sum{font-size:14.5px;line-height:1.55;color:#1d1d1f;margin-bottom:12px}
+.sum .km{color:#6e6e73;margin-top:3px;font-size:13.5px}
+.sum-en{font-size:12.5px;color:var(--muted);margin-top:4px}
+.ex-list{display:flex;flex-direction:column;gap:8px}
+.ex-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:#f5f5f7;cursor:pointer;border:1px solid rgba(0,0,0,.06);transition:border-color .15s,background .15s}
+.ex-row:hover{border-color:#0071e3;background:#fff}
+.ex-hz{font-size:21px;font-weight:700;color:var(--ink)}
+.ex-py{font-size:14px;font-weight:600;color:var(--ac);margin-left:6px}
+.ex-km{font-size:12.5px;color:#6e6e73}
+.ex-note{font-size:11.5px;color:var(--muted)}
+.quiz-box{max-width:740px;margin:10px auto 0}
+.q-badge{display:inline-block;padding:4px 11px;border-radius:980px;background:var(--soft);color:var(--ac);font-size:12.5px;font-weight:700;margin-bottom:8px}
+.q-prompt{font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-0.015em}
+.q-prompt .km{font-size:14px;color:var(--muted);margin-top:3px}
+.q-stage{margin:14px 0;padding:20px;border-radius:18px;background:#f5f5f7;border:1.5px dashed rgba(0,0,0,.14);text-align:center}
+.q-hz{font-size:32px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.q-audio{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.summary-box{text-align:center;padding:24px 16px}
+.summary-score{font-size:44px;font-weight:700;color:#0071e3}
+.syl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin-top:14px}
+.syl-btn{padding:11px 8px;border-radius:14px;border:1px solid rgba(0,0,0,.07);background:#f5f5f7;cursor:pointer;text-align:center;transition:all .15s}
+.syl-btn:hover{border-color:#0071e3;background:#fff;transform:translateY(-1px)}
+.syl-py{font-size:17px;font-weight:700;color:var(--ac)}
+.syl-ex{font-size:13px;color:#6e6e73;margin-top:2px}
+</style>
+</head>
+<body class="l1">
+<div class="wrap">
+<nav id="topnav"></nav>
+<div class="hero-head"><h1 id="ttl">语音学习与练习 · 一级<span class="km">ការរៀន និងលំហាត់សូរសព្ទ HSK កម្រិត 1</span></h1></div>
+<div class="bento-grid" id="bentoStrip"></div>
+<div class="tabs" id="tabs"></div>
+
+<div class="modes">
+  <button class="mode-btn on" data-m="learn">📘 语音要点<span class="km">មេរៀនសូរសព្ទ</span></button>
+  <button class="mode-btn" data-m="syllables">🔤 音节表<span class="km">តារាងព្យាង្គ</span></button>
+  <button class="mode-btn" data-m="quiz">🎧 语音练习<span class="km">លំហាត់សូរសព្ទ</span></button>
+</div>
+
+<div class="bar" id="quizBar" style="display:none">
+  <div class="prog"><i id="pb"></i></div>
+  <div class="stat">
+    <span>已掌握 <b id="nd">0</b> / <span id="nt">16</span> 题<span class="km">ធ្វើត្រូវ</span></span>
+    <span id="streak" style="color:var(--ac)"></span>
+  </div>
+  <div class="tools" id="catChips">
+    <button class="chip on" data-c="all">全部题型<span class="km">ទាំងអស់</span></button>
+    <button class="chip" data-c="tone">听音辨调<span class="km">ស្ដាប់រកសំឡេង</span></button>
+    <button class="chip" data-c="minimal_pair">声韵辨析<span class="km">បែងចែកសូរ</span></button>
+    <button class="chip" data-c="polyphone">多音字<span class="km">ពាក្យច្រើនសំឡេង</span></button>
+    <button class="chip" data-c="sandhi">变调正音<span class="km">ការប្ដូរសំឡេង</span></button>
+  </div>
+</div>
+
+<main id="main"></main>
+</div>
+
+<script src="assets/shared.js"></script>
+<script src="data/phonetic-data.js"></script>
+<script>
+(function(){
+  const TYPE_LABELS = {
+    tone: '听音辨调 · ស្ដាប់រកសំឡេង',
+    minimal_pair: '声韵辨析 · បែងចែកសូរ',
+    polyphone: '多音字 · ពាក្យច្រើនសំឡេង',
+    sandhi: '变调正音 · ការប្ដូរសំឡេង',
+  };
+  let L = 1, MODE = 'learn', CAT = 'all', qIdx = 0, streak = 0, answered = false, wrongOnly = false;
+  const doneMap = {};
+  for (const lv of HSK_UI.LEVELS) {
+    try { doneMap[lv.id] = new Set(JSON.parse(localStorage.getItem('hsk_phonetic_done_' + lv.id) || '[]')); }
+    catch (e) { doneMap[lv.id] = new Set(); }
+  }
+  function saveDone() {
+    try { localStorage.setItem('hsk_phonetic_done_' + L, JSON.stringify([...doneMap[L]])); } catch (e) {}
+  }
+
+  function renderTabs() {
+    document.getElementById('tabs').innerHTML = HSK_UI.LEVELS.map(lv => {
+      const cnt = (PHONETIC_DATA[lv.id]?.exercises || []).length;
+      const cls = 'tab t' + lv.id + (lv.id === L ? ' on' : '');
+      return '<button class="' + cls + '" data-l="' + lv.id + '">' + lv.zh + ' · ' + cnt + ' 题' + HSK_UI.km(lv.km) + '</button>';
+    }).join('');
+    document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => setLevel(+b.dataset.l));
+  }
+
+  function updateStats() {
+    const allEx = PHONETIC_DATA[L]?.exercises || [];
+    const syls = PHONETIC_DATA[L]?.syllables || [];
+    const total = allEx.length;
+    const done = doneMap[L].size;
+    const pct = total ? Math.round(done * 100 / total) : 0;
+    document.getElementById('nd').textContent = done;
+    document.getElementById('nt').textContent = total;
+    document.getElementById('pb').style.width = pct + '%';
+    document.getElementById('streak').textContent = streak > 1 ? ('🔥 连对 ' + streak + ' 题') : (pct + '%');
+    const bs = document.getElementById('bentoStrip');
+    if (bs && window.HSK_UI) {
+      bs.innerHTML =
+        '<div class="bento-card bento-mint"><div><div class="bento-lbl">语音练习进度 · វឌ្ឍនភាព</div><div class="bento-val">' + done + ' / ' + total + ' 题</div><div class="bento-sub ekm">ធ្វើត្រូវ ' + pct + '%</div></div>' + HSK_UI.renderBentoRing(pct, '#1e9b62') + '</div>' +
+        '<div class="bento-card bento-peach"><div><div class="bento-lbl">本级音节库 · ព្យាង្គសំឡេង</div><div class="bento-val">' + syls.length + ' 个</div><div class="bento-sub">1,110 音节 · HSK 1–9</div></div><button type="button" class="bento-cta" id="bentoSylBtn">听音节表</button></div>' +
+        '<div class="bento-card bento-rose"><div><div class="bento-lbl">听音辨调 · លំហាត់ស្ដាប់</div><div class="bento-val" style="font-size:17px">' + (MODE === 'quiz' ? '答题训练中' : '4 类语音题型') + '</div><div class="bento-sub ekm">សំឡេង · ពាក្យច្រើនសំឡេង</div></div><button type="button" class="bento-cta" id="bentoQuizBtn">' + (MODE === 'quiz' ? '看要点' : '开始练习 →') + '</button></div>';
+      const sb = document.getElementById('bentoSylBtn');
+      if (sb) sb.onclick = () => setMode('syllables');
+      const qb = document.getElementById('bentoQuizBtn');
+      if (qb) qb.onclick = () => setMode(MODE === 'quiz' ? 'learn' : 'quiz');
+    }
+  }
+
+  function getFilteredPool() {
+    const all = (PHONETIC_DATA[L]?.exercises || []).map((ex, idx) => ({ ...ex, _idx: idx }));
+    let pool = CAT === 'all' ? all : all.filter(x => x.type === CAT);
+    if (wrongOnly) pool = pool.filter(x => !doneMap[L].has(x._idx));
+    return pool;
+  }
+
+  function renderLearn() {
+    const data = PHONETIC_DATA[L];
+    if (!data || !data.lessons?.length) {
+      document.getElementById('main').innerHTML = '<div class="card">暂无数据</div>';
+      return;
+    }
+    const cards = data.lessons.map(ls => {
+      const exHtml = (ls.examples || []).map(ex => (
+        '<div class="ex-row" data-say="' + ex.hz.replace(/"/g, '&quot;') + '">' +
+          '<div><span class="ex-hz">' + ex.hz + '</span><span class="ex-py">' + ex.py + '</span>' +
+          '<div class="ex-km ekm">' + ex.km + (ex.note ? ' · <span class="ex-note">' + ex.note + '</span>' : '') + '</div></div>' +
+          '<button type="button" class="spk" aria-label="播放">🔊 听</button>' +
+        '</div>'
+      )).join('');
+      return (
+        '<article class="lcard">' +
+          '<div class="lcard-h">' + ls.title_zh + HSK_UI.km(ls.title_km) + '</div>' +
+          '<div class="lcard-b">' +
+            '<div class="sum">' + ls.summary_zh + HSK_UI.km(ls.summary_km) + '<div class="sum-en">' + ls.summary_en + '</div></div>' +
+            '<div class="ex-list">' + exHtml + '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+    document.getElementById('main').innerHTML =
+      '<div class="lesson-grid">' + cards + '</div>' +
+      '<div style="text-align:center;margin-top:18px"><button class="btn-primary" id="goQuiz">进入本级语音练习 →<span class="km" style="font-size:12px">ចាប់ផ្ដើមលំហាត់សូរសព្ទ</span></button></div>';
+    document.querySelectorAll('.ex-row').forEach(r => r.onclick = () => HSK_UI.speakZh(r.dataset.say, 0.8));
+    document.getElementById('goQuiz').onclick = () => setMode('quiz');
+  }
+
+  function renderQuiz() {
+    updateStats();
+    const pool = getFilteredPool();
+    const main = document.getElementById('main');
+    if (pool.length === 0) {
+      main.innerHTML =
+        '<div class="card summary-box">' +
+          '<div class="summary-score">🎉</div>' +
+          '<h2>本筛选条件下已全部掌握！' + HSK_UI.km('អ្នកបានធ្វើត្រូវទាំងអស់ហើយ!') + '</h2>' +
+          '<div style="margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">' +
+            '<button class="btn-primary" id="resetCat">重新练习全部题目</button>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('resetCat').onclick = () => { wrongOnly = false; qIdx = 0; renderQuiz(); };
+      return;
+    }
+    if (qIdx >= pool.length) {
+      const doneCnt = doneMap[L].size;
+      const totCnt = (PHONETIC_DATA[L]?.exercises || []).length;
+      main.innerHTML =
+        '<div class="card summary-box">' +
+          '<div class="summary-score">' + doneCnt + ' / ' + totCnt + '</div>' +
+          '<h2>本轮练习完成！' + HSK_UI.km('បានបញ្ចប់លំហាត់ជុំនេះ!') + '</h2>' +
+          '<div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">' +
+            '<button class="btn-primary" id="retryAll">再练一次 / ម្ដងទៀត</button>' +
+            (doneCnt < totCnt ? '<button class="btn-ghost" id="retryWrong">只练错题 / ធ្វើតែលំហាត់ខុស</button>' : '') +
+          '</div>' +
+        '</div>';
+      document.getElementById('retryAll').onclick = () => { wrongOnly = false; qIdx = 0; renderQuiz(); };
+      const rw = document.getElementById('retryWrong');
+      if (rw) rw.onclick = () => { wrongOnly = true; qIdx = 0; renderQuiz(); };
+      return;
+    }
+
+    answered = false;
+    const q = pool[qIdx];
+    const optsHtml = q.options.map((opt, idx) =>
+      '<button type="button" class="opt" data-o="' + idx + '">' + String.fromCharCode(65 + idx) + '. ' + opt + '</button>'
+    ).join('');
+
+    main.innerHTML =
+      '<div class="card quiz-box">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<span class="q-badge">' + (TYPE_LABELS[q.type] || q.type) + '</span>' +
+          '<span style="font-size:13px;color:#777;font-weight:700">第 ' + (qIdx + 1) + ' / ' + pool.length + ' 题</span>' +
+        '</div>' +
+        '<div class="q-prompt">' + q.prompt_zh + HSK_UI.km(q.prompt_km) + '</div>' +
+        '<div class="q-stage">' +
+          '<div class="q-hz" id="qHz">' + q.display_hz + '</div>' +
+          '<div class="q-audio">' +
+            '<button type="button" class="spk" id="playNorm">🔊 标准朗读 (Normal)</button>' +
+            '<button type="button" class="spk" id="playSlow">🐢 慢速朗读 (Slow)</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="opts" id="opts">' + optsHtml + '</div>' +
+        '<div id="fb"></div>' +
+        '<div class="q-nav">' +
+          '<button type="button" class="btn-ghost" id="prevQ"' + (qIdx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+          '<button type="button" class="btn-primary" id="nextQ">下一题 →</button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('playNorm').onclick = () => HSK_UI.speakZh(q.audio, 0.85);
+    document.getElementById('playSlow').onclick = () => HSK_UI.speakZh(q.audio, 0.58);
+    document.getElementById('prevQ').onclick = () => { if (qIdx > 0) { qIdx--; renderQuiz(); } };
+    document.getElementById('nextQ').onclick = () => { qIdx++; renderQuiz(); };
+
+    document.querySelectorAll('#opts .opt').forEach(btn => {
+      btn.onclick = () => {
+        if (answered) return;
+        answered = true;
+        const chosen = +btn.dataset.o;
+        const ok = chosen === q.answer;
+        document.querySelectorAll('#opts .opt').forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add('ok');
+          else if (i === chosen && !ok) b.classList.add('no');
+        });
+        if (ok) {
+          streak++;
+          doneMap[L].add(q._idx);
+          saveDone();
+        } else {
+          streak = 0;
+        }
+        HSK_UI.playTone(ok);
+        document.getElementById('qHz').textContent = q.audio;
+        document.getElementById('fb').innerHTML =
+          '<div class="fb ' + (ok ? 'ok' : 'no') + '">' +
+            '<strong>' + (ok ? '✓ 回答正确！ត្រឹមត្រូវ!' : '✗ 正确答案是 ' + q.options[q.answer]) + '</strong>' +
+            '<div style="margin-top:4px">' + q.explain_zh + HSK_UI.km(q.explain_km) + '</div>' +
+          '</div>';
+        updateStats();
+      };
+    });
+  }
+
+  function renderSyllables() {
+    const data = PHONETIC_DATA[L];
+    const syls = data?.syllables || [];
+    const main = document.getElementById('main');
+    if (!syls.length) {
+      main.innerHTML = '<div class="card">暂无音节表数据</div>';
+      return;
+    }
+    main.innerHTML =
+      '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<div><strong>本级新增音节 · ' + syls.length + ' 个</strong><span class="km" style="font-size:13px;color:#666">ព្យាង្គសំឡេងថ្មីប្រចាំកម្រិតនេះ (ចុចដើម្បីស្ដាប់)</span></div>' +
+          '<input id="sylSearch" type="search" placeholder="搜索拼音 / ស្វែងរក..." style="padding:8px 12px;border:1.5px solid #d6cfbc;border-radius:10px;font-size:14px">' +
+        '</div>' +
+        '<div class="syl-grid" id="sylGrid"></div>' +
+      '</div>';
+
+    const drawGrid = (filter) => {
+      const q = (filter || '').trim().toLowerCase();
+      const filtered = q ? syls.filter(s => s[0].toLowerCase().includes(q) || s[1].includes(q)) : syls;
+      document.getElementById('sylGrid').innerHTML = filtered.map(s =>
+        '<button type="button" class="syl-btn" data-say="' + s[1].replace(/"/g, '&quot;') + '">' +
+          '<div class="syl-py">' + s[0] + '</div>' +
+          '<div class="syl-ex">🔊 ' + s[1] + '</div>' +
+        '</button>'
+      ).join('');
+      document.querySelectorAll('#sylGrid .syl-btn').forEach(b => b.onclick = () => HSK_UI.speakZh(b.dataset.say, 0.78));
+    };
+    drawGrid('');
+    document.getElementById('sylSearch').oninput = e => drawGrid(e.target.value);
+  }
+
+  function setMode(m) {
+    MODE = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    document.getElementById('quizBar').style.display = m === 'quiz' ? '' : 'none';
+    if (m === 'learn') renderLearn();
+    else if (m === 'syllables') renderSyllables();
+    else renderQuiz();
+  }
+
+  function setLevel(l, noHash) {
+    L = l;
+    qIdx = 0;
+    wrongOnly = false;
+    document.body.className = 'l' + l;
+    const lv = HSK_UI.LEVELS.find(x => x.id === l);
+    document.getElementById('ttl').innerHTML = '语音学习与练习 · ' + lv.short + HSK_UI.km('ការរៀន និងលំហាត់សូរសព្ទ HSK ' + lv.km);
+    renderTabs();
+    updateStats();
+    if (!noHash) { try { location.hash = 'hsk' + l; } catch (e) {} }
+    if (MODE === 'learn') renderLearn();
+    else if (MODE === 'syllables') renderSyllables();
+    else renderQuiz();
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  document.querySelectorAll('#catChips .chip').forEach(b => b.onclick = () => {
+    CAT = b.dataset.c;
+    qIdx = 0;
+    wrongOnly = false;
+    document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('on', c === b));
+    renderQuiz();
+  });
+
+  function fromHash() {
+    const m = /^#hsk([1-7])/.exec(location.hash);
+    setLevel(m ? +m[1] : 1, true);
+  }
+  window.addEventListener('hashchange', fromHash);
+  HSK_UI.renderNav('phonetic');
+  fromHash();
+})();
+</script>
+</body>
+</html>
