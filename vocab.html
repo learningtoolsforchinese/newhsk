@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HSK 词汇打勾表与模拟练习（一级至九级 · GF 0025—2021）</title>
-<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/shared.css?v=3">
 <style>
 .grp{margin-top:16px;background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);content-visibility:auto;contain-intrinsic-size:auto 340px}
 .gh{display:flex;align-items:center;justify-content:space-between;background:var(--soft);color:var(--ink);padding:12px 16px;font-weight:700;font-size:15.5px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
@@ -11,7 +11,7 @@
 .gh small{font-weight:600;font-size:13px;color:var(--ac);line-height:1}
 .gh button{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.12);border-radius:980px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-left:0}
 .gh button:hover{border-color:var(--blue);color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px;padding:12px;background:#f5f5f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:10px;padding:12px;background:#f5f5f7}
 .w{position:relative;display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:15px;background:#fff;border:1px solid rgba(0,0,0,.07);user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .15s,border-color .15s}
 .w:hover{border-color:rgba(0,0,0,.16);box-shadow:0 4px 12px rgba(0,0,0,.06);transform:translateY(-1px)}
 .w .bx{cursor:pointer;flex:none;width:25px;height:25px;margin-top:2px;border:2px solid var(--ac);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;transition:all .15s}
@@ -19,7 +19,7 @@
 .w.done .bx{background:var(--ac2);border-color:var(--ac2)}
 .w.done .hz{color:#6e6e73}
 .tx{min-width:0;flex:1}
-.l1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:26px}
+.w .l1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:26px}
 .hz{font-size:24px;font-weight:700;line-height:1.2;cursor:pointer;border-bottom:1.5px dotted rgba(0,0,0,.22);padding:0 1px}
 .py.hide{visibility:hidden}
 .py{font-size:14px;color:var(--ac);font-weight:600}
@@ -66,9 +66,26 @@ dialog.fc-dlg{max-width:540px;width:92vw;padding:22px 24px 24px;border-radius:24
 #fcEn{font-size:14px;color:var(--muted);line-height:1.45;max-width:440px}
 .fc-audio-row{margin-top:6px}
 .fc-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+@media(max-width:600px){
+  .grp{border-radius:16px}
+  .gh{padding:11px 12px;font-size:14.5px}
+  .gh>span:last-child{gap:6px}
+  .gh button{padding:5px 10px;font-size:11.5px}
+  .grid{padding:9px;gap:8px}
+  .w{padding:10px 11px;gap:8px;border-radius:13px}
+  .hz{font-size:21px}
+  .fc-controls input,.gh-fc-n{font-size:16px;width:46px;min-width:46px}
+  dialog.fc-dlg{width:calc(100vw - 20px);padding:16px 14px 18px;border-radius:20px}
+  .fc-stage{padding:24px 14px 20px;min-height:200px}
+  .fc-nav{justify-content:center}
+  .fc-nav button{flex:1 1 auto}
+  .dlg{width:calc(100vw - 32px);padding:20px 16px}
+  .dlg button{margin:4px}
+  .foot{padding:12px 13px;font-size:12px}
+}
 </style>
-<script src="assets/shared.js"></script>
-<script src="assets/vocab-mock.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script src="assets/vocab-mock.js?v=2"></script>
 </head><body class="l1">
 <div class="wrap">
 <nav id="topnav"></nav>

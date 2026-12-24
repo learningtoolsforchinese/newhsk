@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HSK 语法大纲与练习（一级至九级 · GF 0025—2021）</title>
-<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/shared.css?v=3">
 <style>
 .gcard{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);margin-top:12px;content-visibility:auto;contain-intrinsic-size:auto 76px}
 .gcard.done{border-color:var(--ac2)}
@@ -41,6 +41,22 @@
 .qnum.ok{background:#248a3d;border-color:#248a3d;color:#fff}
 .qnum.no{background:#d70015;border-color:#d70015;color:#fff}
 .timer-pill{padding:5px 12px;border-radius:980px;background:var(--soft);color:var(--ac);font-weight:700;font-size:13px}
+.gex>div{min-width:0;overflow-wrap:anywhere}
+.gex .spk{flex:none}
+@media(max-width:600px){
+  .gcard{border-radius:16px}
+  .ghead{padding:11px 13px;gap:8px}
+  .gtitle-wrap{min-width:0;flex:1 1 100%}
+  .gtitle{font-size:15px}
+  .gpat{max-width:100%;white-space:normal;word-break:break-word;font-size:12px}
+  .gbody{padding:13px}
+  .gex{align-items:flex-start;padding:10px 11px}
+  .gex-zh{font-size:16px}
+  .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .cats::-webkit-scrollbar{display:none}
+  .cats .chip{flex:none;white-space:nowrap}
+  .qnum{width:34px;height:34px}
+}
 </style>
 </head>
 <body class="l1">
@@ -73,7 +89,7 @@
 <main id="main"></main>
 </div>
 
-<script src="assets/shared.js"></script>
+<script src="assets/shared.js?v=2"></script>
 <script src="data/grammar-data.js"></script>
 <script>
 (function(){

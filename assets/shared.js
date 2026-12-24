@@ -209,11 +209,11 @@
     let chosenAv = prof.avatar;
 
     dlg.innerHTML =
-      '<div style="padding:24px 26px;text-align:center;max-width:440px;margin:0 auto">' +
+      '<div style="padding:22px 18px;text-align:center;max-width:440px;margin:0 auto">' +
         '<div style="font-size:34px;margin-bottom:6px">' + chosenAv + '</div>' +
-        '<h2 id="profTitle" style="margin:0;font-size:22px;font-weight:800">' +
+        '<h2 id="profTitle" style="margin:0;font-size:21px;font-weight:800">' +
           (isFirstVisit ? '欢迎来到中文工坊！' : '个人学习档案') +
-          '<span class="km" style="font-size:14px;color:#6b7280;margin-top:2px">' +
+          '<span class="km" style="font-size:13.5px;color:#6b7280;margin-top:2px">' +
             (isFirstVisit ? 'សូមស្វាគមន៍មកកាន់ HSK Studio!' : 'ព័ត៌មានអ្នកសិក្សា') +
           '</span>' +
         '</h2>' +
@@ -223,11 +223,11 @@
         '</p>' +
         '<form id="profForm">' +
           '<input id="profNameInput" type="text" maxlength="32" value="' + escHtml(prof.name) + '" placeholder="你的名字 / ឈ្មោះរបស់អ្នក (e.g. Len)" autofocus ' +
-            'style="width:100%;padding:11px 15px;border:1.5px solid #dcd5c5;border-radius:999px;font-size:15px;text-align:center;outline:none">' +
+            'style="width:100%;padding:11px 15px;border:1.5px solid #dcd5c5;border-radius:999px;font-size:16px;text-align:center;outline:none">' +
           '<div class="av-grid" id="profAvGrid">' +
             AVATARS.map((av) => '<button type="button" class="av-btn' + (av === chosenAv ? ' on' : '') + '" data-av="' + av + '">' + av + '</button>').join('') +
           '</div>' +
-          '<div style="display:flex;gap:10px;justify-content:center;margin-top:14px">' +
+          '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">' +
             '<button type="submit" class="btn-primary">开始学习 → / ចាប់ផ្ដើមរៀន</button>' +
             '<button type="button" class="btn-ghost" id="profSkip">稍后再说 / រំលង</button>' +
           '</div>' +
@@ -335,15 +335,16 @@
     ctx.restore();
 
     // Subtle corner editorial emblem combining book + learning element character
+    const glyphSize = w < 640 ? 96 : 156;
     ctx.save();
     ctx.fillStyle = book.color;
     ctx.globalAlpha = lvl === 2 ? 0.095 : 0.06;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
-    ctx.font = '800 156px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-    ctx.fillText(meta.glyph, w - 26, h - 18);
-    ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif';
-    ctx.fillText(book.zh + ' · ' + meta.zh, w - 34, h - 180);
+    ctx.font = '800 ' + glyphSize + 'px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    ctx.fillText(meta.glyph, w - (w < 640 ? 14 : 26), h - (w < 640 ? 12 : 18));
+    ctx.font = '700 ' + (w < 640 ? 13 : 18) + 'px -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif';
+    ctx.fillText(book.zh + ' · ' + meta.zh, w - (w < 640 ? 18 : 34), h - (w < 640 ? 112 : 180));
     ctx.restore();
   }
 

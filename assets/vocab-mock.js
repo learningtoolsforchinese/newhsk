@@ -274,7 +274,7 @@
           '</div>' +
           '<div style="font-size:20px;font-weight:800;margin-top:14px;color:#222">' + wordDefHtml(wShown) + '</div>' +
         '</div>' +
-        '<div class="opts" style="grid-template-columns:1fr 1fr">' +
+        '<div class="opts opts-tf">' +
           '<button type="button" class="opt' + (ans === true ? ' ok' : '') + '" data-tf="1">✓ 正确 (ត្រូវ)</button>' +
           '<button type="button" class="opt' + (ans === false ? ' ok' : '') + '" data-tf="0">✗ 错误 (ខុស)</button>' +
         '</div>';
@@ -302,13 +302,13 @@
       const ans = Array.isArray(state.answers[state.cur]) ? state.answers[state.cur] : Array(5).fill('');
       const letters = ['A', 'B', 'C', 'D', 'E'];
       bodyHtml =
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px">' +
+        '<div class="rm-grid">' +
           '<div style="display:flex;flex-direction:column;gap:8px">' +
             q.wordIdxs.map((wIdx, r) => {
               const w = state.words[wIdx];
               return (
-                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#fcfaf4;border:1px solid #e4dcc6">' +
-                  '<div><b style="font-size:19px">' + (r + 1) + '. ' + w[0] + '</b>' + (showPy ? ' <span style="font-size:13px;color:var(--ac)">' + w[1] + '</span>' : '') + '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#fcfaf4;border:1px solid #e4dcc6;flex-wrap:wrap">' +
+                  '<div><b style="font-size:18px">' + (r + 1) + '. ' + w[0] + '</b>' + (showPy ? ' <span style="font-size:13px;color:var(--ac)">' + w[1] + '</span>' : '') + '</div>' +
                   '<select class="rm-sel" data-row="' + r + '" style="padding:6px 10px;border-radius:8px;border:1.5px solid var(--ac);font-weight:800;background:#fff">' +
                     '<option value="">选 A-E</option>' +
                     letters.map((lt, li) => '<option value="' + li + '"' + (String(ans[r]) === String(li) ? ' selected' : '') + '>' + lt + '</option>').join('') +

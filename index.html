@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HSK 1–9 中文学习平台 · 语音 · 汉字 · 词汇 · 语法</title>
-<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/shared.css?v=3">
 <style>
 body {
   background: #ffffff;
@@ -31,7 +31,7 @@ body {
 }
 .hero-title {
   margin: 0 auto;
-  font-size: clamp(34px, 5vw, 56px);
+  font-size: clamp(26px, 6.2vw, 56px);
   font-weight: 700;
   letter-spacing: -0.032em;
   line-height: 1.07;
@@ -371,10 +371,36 @@ body {
   .feat-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
-  .apple-hero { padding: 36px 16px 32px; }
-  .onboard-box { padding: 18px; border-radius: 20px; }
-  .feat-grid { grid-template-columns: 1fr; }
-  .mod-tile { padding: 24px 20px; }
+  .apple-hero { padding: 30px 14px 28px; }
+  .hero-sub { font-size: 15px; }
+  .hero-sub .km { font-size: 12.5px; }
+  .onboard-wrap { margin-top: 22px; }
+  .onboard-box { padding: 16px 14px; border-radius: 18px; }
+  .onboard-title { font-size: 17.5px; }
+  .onboard-input { flex: 1 1 100%; min-width: 0; font-size: 16px; }
+  .onboard-row .btn-primary,
+  .onboard-row .btn-ghost,
+  .onboard-row a.btn-primary { flex: 1 1 auto; justify-content: center; text-align: center; }
+  .onboard-av-row { gap: 6px; }
+  .hello-av { width: 44px; height: 44px; font-size: 22px; }
+  .spec-section { padding: 20px 14px; }
+  .spec-grid { gap: 14px 10px; }
+  .spec-num { font-size: 26px; }
+  .spec-lbl { font-size: 12px; }
+  .spec-sub { font-size: 11px; }
+  .section-wrap { padding: 32px 14px; }
+  .sec-head { margin-bottom: 20px; }
+  .sec-head h2 { font-size: 24px; }
+  .sec-head p { font-size: 14.5px; }
+  .modules-grid { gap: 12px; }
+  .mod-tile { padding: 20px 16px; border-radius: 18px; }
+  .mod-title { font-size: 21px; margin-top: 12px; }
+  .mod-desc { font-size: 14px; }
+  .mod-prog-row { flex-wrap: wrap; gap: 4px; }
+  .features-section { padding: 30px 14px 20px; }
+  .feat-grid { grid-template-columns: 1fr; gap: 10px; }
+  .feat-card { padding: 16px; border-radius: 16px; }
+  .footer-band { padding: 0 14px 24px; }
 }
 </style>
 </head>
@@ -459,7 +485,7 @@ body {
   <div id="footer"></div>
 </div>
 
-<script src="assets/shared.js"></script>
+<script src="assets/shared.js?v=2"></script>
 <script>
 (() => {
   function escHtml(s) {
